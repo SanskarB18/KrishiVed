@@ -1,0 +1,178 @@
+[
+  {
+    "id": "apmc-pune",
+    "name": { "en": "Pune APMC (Market Yard, Gultekdi)", "mr": "पुणे कृषी उत्पन्न बाजार समिती (गुलटेकडी)" },
+    "district": "Pune",
+    "district_mr": "पुणे",
+    "state": "Maharashtra",
+    "lat": 18.4946,
+    "lon": 73.8698,
+    "seasonal_rainfall_mm": { "Kharif": 720, "Rabi": 115, "Summer": 45, "Whole Year": 880 },
+    "default_soil": "Medium Black"
+  },
+  {
+    "id": "apmc-baramati",
+    "name": { "en": "Baramati APMC Market", "mr": "बारामती कृषी उत्पन्न बाजार समिती" },
+    "district": "Baramati",
+    "district_mr": "बारामती",
+    "state": "Maharashtra",
+    "lat": 18.1518,
+    "lon": 74.5777,
+    "seasonal_rainfall_mm": { "Kharif": 480, "Rabi": 85, "Summer": 35, "Whole Year": 600 },
+    "default_soil": "Medium Black"
+  },
+  {
+    "id": "apmc-nashik",
+    "name": { "en": "Nashik APMC (Panchavati Market Yard)", "mr": "नाशिक कृषी उत्पन्न बाजार समिती (पंचवटी)" },
+    "district": "Nashik",
+    "district_mr": "नाशिक",
+    "state": "Maharashtra",
+    "lat": 20.0059,
+    "lon": 73.7988,
+    "seasonal_rainfall_mm": { "Kharif": 760, "Rabi": 90, "Summer": 30, "Whole Year": 880 },
+    "default_soil": "Red Loamy"
+  },
+  {
+    "id": "apmc-lasalgaon",
+    "name": { "en": "Lasalgaon APMC Mandi", "mr": "लासलगाव कृषी उत्पन्न बाजार समिती" },
+    "district": "Lasalgaon",
+    "district_mr": "लासलगाव",
+    "state": "Maharashtra",
+    "lat": 20.1453,
+    "lon": 74.2367,
+    "seasonal_rainfall_mm": { "Kharif": 540, "Rabi": 70, "Summer": 25, "Whole Year": 635 },
+    "default_soil": "Medium Black"
+  },
+  {
+    "id": "apmc-latur",
+    "name": { "en": "Latur APMC (Dal & Oilseed Hub)", "mr": "लातूर कृषी उत्पन्न बाजार समिती (डाळ व तेलबिया केंद्र)" },
+    "district": "Latur",
+    "district_mr": "लातूर",
+    "state": "Maharashtra",
+    "lat": 18.4088,
+    "lon": 76.5604,
+    "seasonal_rainfall_mm": { "Kharif": 710, "Rabi": 95, "Summer": 30, "Whole Year": 835 },
+    "default_soil": "Deep Black (Regur)"
+  },
+  {
+    "id": "apmc-nagpur",
+    "name": { "en": "Nagpur Kalamna APMC Market", "mr": "नागपूर कळमना कृषी उत्पन्न बाजार समिती" },
+    "district": "Nagpur",
+    "district_mr": "नागपूर",
+    "state": "Maharashtra",
+    "lat": 21.1572,
+    "lon": 79.1397,
+    "seasonal_rainfall_mm": { "Kharif": 960, "Rabi": 105, "Summer": 40, "Whole Year": 1105 },
+    "default_soil": "Deep Black (Regur)"
+  },
+  {
+    "id": "apmc-amravati",
+    "name": { "en": "Amravati APMC Cotton & Grain Market", "mr": "अमरावती कृषी उत्पन्न बाजार समिती (कापूस व धान्य)" },
+    "district": "Amravati",
+    "district_mr": "अमरावती",
+    "state": "Maharashtra",
+    "lat": 20.9320,
+    "lon": 77.7523,
+    "seasonal_rainfall_mm": { "Kharif": 810, "Rabi": 85, "Summer": 30, "Whole Year": 925 },
+    "default_soil": "Deep Black (Regur)"
+  },
+  {
+    "id": "apmc-akola",
+    "name": { "en": "Akola APMC Market", "mr": "अकोला कृषी उत्पन्न बाजार समिती" },
+    "district": "Akola",
+    "district_mr": "अकोला",
+    "state": "Maharashtra",
+    "lat": 20.7002,
+    "lon": 77.0082,
+    "seasonal_rainfall_mm": { "Kharif": 740, "Rabi": 75, "Summer": 25, "Whole Year": 840 },
+    "default_soil": "Deep Black (Regur)"
+  },
+  {
+    "id": "apmc-solapur",
+    "name": { "en": "Solapur Siddheshwar APMC Market", "mr": "सोलापूर सिद्धेश्वर कृषी उत्पन्न बाजार समिती" },
+    "district": "Solapur",
+    "district_mr": "सोलापूर",
+    "state": "Maharashtra",
+    "lat": 17.6599,
+    "lon": 75.9064,
+    "seasonal_rainfall_mm": { "Kharif": 470, "Rabi": 110, "Summer": 45, "Whole Year": 625 },
+    "default_soil": "Medium Black"
+  },
+  {
+    "id": "apmc-kolhapur",
+    "name": { "en": "Kolhapur Shahupuri APMC Market", "mr": "कोल्हापूर शाहूपुरी कृषी उत्पन्न बाजार समिती" },
+    "district": "Kolhapur",
+    "district_mr": "कोल्हापूर",
+    "state": "Maharashtra",
+    "lat": 16.7050,
+    "lon": 74.2433,
+    "seasonal_rainfall_mm": { "Kharif": 1120, "Rabi": 120, "Summer": 65, "Whole Year": 1305 },
+    "default_soil": "Red Loamy"
+  },
+  {
+    "id": "apmc-sangli",
+    "name": { "en": "Sangli APMC (Vasantdada Market Yard)", "mr": "सांगली कृषी उत्पन्न बाजार समिती (वसंतदादा मार्केट यार्ड)" },
+    "district": "Sangli",
+    "district_mr": "सांगली",
+    "state": "Maharashtra",
+    "lat": 16.8524,
+    "lon": 74.5815,
+    "seasonal_rainfall_mm": { "Kharif": 560, "Rabi": 110, "Summer": 50, "Whole Year": 720 },
+    "default_soil": "Medium Black"
+  },
+  {
+    "id": "apmc-satara",
+    "name": { "en": "Satara APMC Market", "mr": "सातारा कृषी उत्पन्न बाजार समिती" },
+    "district": "Satara",
+    "district_mr": "सातारा",
+    "state": "Maharashtra",
+    "lat": 17.6805,
+    "lon": 74.0183,
+    "seasonal_rainfall_mm": { "Kharif": 850, "Rabi": 110, "Summer": 50, "Whole Year": 1010 },
+    "default_soil": "Red Loamy"
+  },
+  {
+    "id": "apmc-ahmednagar",
+    "name": { "en": "Ahilyanagar (Ahmednagar) APMC Market", "mr": "अहिल्यानगर (अहमदनगर) कृषी उत्पन्न बाजार समिती" },
+    "district": "Ahmednagar",
+    "district_mr": "अहिल्यानगर",
+    "state": "Maharashtra",
+    "lat": 19.0948,
+    "lon": 74.7480,
+    "seasonal_rainfall_mm": { "Kharif": 510, "Rabi": 85, "Summer": 30, "Whole Year": 625 },
+    "default_soil": "Medium Black"
+  },
+  {
+    "id": "apmc-jalgaon",
+    "name": { "en": "Jalgaon APMC (Cotton & Banana Hub)", "mr": "जळगाव कृषी उत्पन्न बाजार समिती (कापूस व केळी केंद्र)" },
+    "district": "Jalgaon",
+    "district_mr": "जळगाव",
+    "state": "Maharashtra",
+    "lat": 21.0077,
+    "lon": 75.5626,
+    "seasonal_rainfall_mm": { "Kharif": 680, "Rabi": 65, "Summer": 20, "Whole Year": 765 },
+    "default_soil": "Deep Black (Regur)"
+  },
+  {
+    "id": "apmc-sambhajinagar",
+    "name": { "en": "Chhatrapati Sambhajinagar (Aurangabad) APMC", "mr": "छत्रपती संभाजीनगर कृषी उत्पन्न बाजार समिती" },
+    "district": "Chhatrapati Sambhajinagar",
+    "district_mr": "छत्रपती संभाजीनगर",
+    "state": "Maharashtra",
+    "lat": 19.8762,
+    "lon": 75.3433,
+    "seasonal_rainfall_mm": { "Kharif": 640, "Rabi": 75, "Summer": 25, "Whole Year": 740 },
+    "default_soil": "Medium Black"
+  },
+  {
+    "id": "apmc-nanded",
+    "name": { "en": "Nanded APMC Market", "mr": "नांदेड कृषी उत्पन्न बाजार समिती" },
+    "district": "Nanded",
+    "district_mr": "नांदेड",
+    "state": "Maharashtra",
+    "lat": 19.1383,
+    "lon": 77.3210,
+    "seasonal_rainfall_mm": { "Kharif": 810, "Rabi": 80, "Summer": 25, "Whole Year": 915 },
+    "default_soil": "Deep Black (Regur)"
+  }
+]

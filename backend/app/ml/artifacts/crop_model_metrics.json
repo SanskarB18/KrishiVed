@@ -1,0 +1,251 @@
+{
+  "dataset_samples": 2200,
+  "num_crops": 22,
+  "features": [
+    "N",
+    "P",
+    "K",
+    "temperature",
+    "humidity",
+    "ph",
+    "rainfall"
+  ],
+  "selected_model": "Random Forest",
+  "model_comparison": {
+    "Logistic Regression": {
+      "test_accuracy": 86.36,
+      "cv_5fold_accuracy": 85.73
+    },
+    "Decision Tree": {
+      "test_accuracy": 80.68,
+      "cv_5fold_accuracy": 79.64
+    },
+    "SVM (RBF)": {
+      "test_accuracy": 86.59,
+      "cv_5fold_accuracy": 85.91
+    },
+    "Random Forest": {
+      "test_accuracy": 87.27,
+      "cv_5fold_accuracy": 87.91
+    }
+  },
+  "rf_macro_f1": 87.11,
+  "feature_importances": {
+    "N": 0.1513,
+    "P": 0.1862,
+    "K": 0.1802,
+    "temperature": 0.0988,
+    "humidity": 0.1272,
+    "ph": 0.0464,
+    "rainfall": 0.2099
+  },
+  "class_feature_means": {
+    "banana": {
+      "N": 108.02,
+      "P": 80.53,
+      "K": 55.66,
+      "temperature": 28.52,
+      "humidity": 79.44,
+      "ph": 6.75,
+      "rainfall": 1156.52
+    },
+    "blackgram": {
+      "N": 31.94,
+      "P": 54.18,
+      "K": 29.99,
+      "temperature": 30.26,
+      "humidity": 68.97,
+      "ph": 6.91,
+      "rainfall": 501.22
+    },
+    "chickpea": {
+      "N": 27.61,
+      "P": 60.56,
+      "K": 37.25,
+      "temperature": 19.71,
+      "humidity": 46.39,
+      "ph": 7.1,
+      "rainfall": 331.06
+    },
+    "coconut": {
+      "N": 27.74,
+      "P": 21.73,
+      "K": 34.54,
+      "temperature": 27.49,
+      "humidity": 86.31,
+      "ph": 6.23,
+      "rainfall": 1569.57
+    },
+    "coffee": {
+      "N": 100.05,
+      "P": 29.23,
+      "K": 32.3,
+      "temperature": 23.03,
+      "humidity": 75.69,
+      "ph": 6.03,
+      "rainfall": 1491.84
+    },
+    "cotton": {
+      "N": 94.86,
+      "P": 46.84,
+      "K": 46.43,
+      "temperature": 29.41,
+      "humidity": 67.09,
+      "ph": 7.17,
+      "rainfall": 949.71
+    },
+    "grapes": {
+      "N": 31.73,
+      "P": 125.02,
+      "K": 197.64,
+      "temperature": 23.87,
+      "humidity": 67.67,
+      "ph": 6.83,
+      "rainfall": 600.22
+    },
+    "groundnut": {
+      "N": 32.14,
+      "P": 48.4,
+      "K": 40.99,
+      "temperature": 27.8,
+      "humidity": 66.77,
+      "ph": 6.72,
+      "rainfall": 602.7
+    },
+    "lentil": {
+      "N": 23.6,
+      "P": 59.61,
+      "K": 26.07,
+      "temperature": 18.97,
+      "humidity": 57.42,
+      "ph": 6.79,
+      "rainfall": 336.61
+    },
+    "maize": {
+      "N": 78.83,
+      "P": 46.62,
+      "K": 36.07,
+      "temperature": 25.98,
+      "humidity": 65.41,
+      "ph": 6.63,
+      "rainfall": 639.67
+    },
+    "mango": {
+      "N": 25.29,
+      "P": 28.51,
+      "K": 33.59,
+      "temperature": 30.06,
+      "humidity": 55.03,
+      "ph": 6.26,
+      "rainfall": 887.38
+    },
+    "mungbean": {
+      "N": 26.31,
+      "P": 46.81,
+      "K": 26.27,
+      "temperature": 29.14,
+      "humidity": 72.26,
+      "ph": 6.85,
+      "rainfall": 437.34
+    },
+    "muskmelon": {
+      "N": 98.22,
+      "P": 18.3,
+      "K": 51.33,
+      "temperature": 30.24,
+      "humidity": 67.25,
+      "ph": 6.46,
+      "rainfall": 324.89
+    },
+    "orange": {
+      "N": 23.78,
+      "P": 19.07,
+      "K": 16.75,
+      "temperature": 24.13,
+      "humidity": 76.32,
+      "ph": 6.9,
+      "rainfall": 849.93
+    },
+    "papaya": {
+      "N": 49.96,
+      "P": 57.3,
+      "K": 51.64,
+      "temperature": 29.39,
+      "humidity": 81.72,
+      "ph": 6.6,
+      "rainfall": 1078.55
+    },
+    "pigeonpeas": {
+      "N": 28.97,
+      "P": 42.78,
+      "K": 33.3,
+      "temperature": 28.69,
+      "humidity": 63.82,
+      "ph": 6.96,
+      "rainfall": 422.11
+    },
+    "pomegranate": {
+      "N": 28.3,
+      "P": 24.84,
+      "K": 45.44,
+      "temperature": 25.27,
+      "humidity": 57.97,
+      "ph": 6.88,
+      "rainfall": 465.79
+    },
+    "rice": {
+      "N": 93.37,
+      "P": 47.63,
+      "K": 44.07,
+      "temperature": 26.56,
+      "humidity": 85.35,
+      "ph": 6.25,
+      "rainfall": 1364.31
+    },
+    "soybean": {
+      "N": 40.51,
+      "P": 50.34,
+      "K": 37.04,
+      "temperature": 27.58,
+      "humidity": 71.19,
+      "ph": 6.74,
+      "rainfall": 539.53
+    },
+    "sugarcane": {
+      "N": 132.61,
+      "P": 70.42,
+      "K": 81.12,
+      "temperature": 28.1,
+      "humidity": 74.53,
+      "ph": 7.06,
+      "rainfall": 1296.88
+    },
+    "watermelon": {
+      "N": 98.57,
+      "P": 18.14,
+      "K": 50.08,
+      "temperature": 27.98,
+      "humidity": 77.24,
+      "ph": 6.47,
+      "rainfall": 393.36
+    },
+    "wheat": {
+      "N": 94.83,
+      "P": 52.15,
+      "K": 39.06,
+      "temperature": 18.79,
+      "humidity": 57.35,
+      "ph": 6.94,
+      "rainfall": 417.78
+    }
+  },
+  "global_feature_means": {
+    "N": 58.97,
+    "P": 47.68,
+    "K": 47.57,
+    "temperature": 26.41,
+    "humidity": 69.14,
+    "ph": 6.71,
+    "rainfall": 757.13
+  }
+}

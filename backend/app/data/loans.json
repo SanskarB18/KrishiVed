@@ -1,0 +1,201 @@
+{
+  "loan_types": [
+    {
+      "id": "short-term-crop-loan",
+      "category": {
+        "en": "Short-Term Crop Loan (Kisan Credit Card - KCC)",
+        "mr": "अल्पमुदतीचे पीक कर्ज (किसान क्रेडिट कार्ड - KCC)"
+      },
+      "tenure": {
+        "en": "6 to 12 months (aligned with Kharif / Rabi harvest cycle)",
+        "mr": "६ ते १२ महिने (खरीप / रब्बी काढणी चक्रानुसार)"
+      },
+      "purpose": {
+        "en": "Covers recurring cultivation expenses including certified seeds, fertilizers, pesticides, irrigation power/fuel, labor wages, and post-harvest storage.",
+        "mr": "बियाणे, खते, कीटकनाशके, सिंचन वीज/इंधन, मजुरी आणि काढणी पश्चात खर्चासाठी खेळते भांडवल."
+      },
+      "credit_limit_basis": {
+        "en": "Calculated as (Scale of Finance per acre × Cultivated Area) + 10% for post-harvest/household needs + 20% for repairs/maintenance.",
+        "mr": "(पीकनिहाय वित्त प्रमाण × लागवड क्षेत्र) + १०% घरगुती/काढणी खर्च + २०% दुरुस्ती व देखभाल खर्चानुसार मर्यादा निश्चित केली जाते."
+      },
+      "steps": [
+        {
+          "step": 1,
+          "title": { "en": "Check Land & Crop Eligibility", "mr": "जमीन व पीक पात्रता तपासा" },
+          "detail": {
+            "en": "Obtain updated 7/12 extract, 8-A land holding certificate, and crop cultivation plan from your village Talathi / MahaBhulekh portal.",
+            "mr": "तलाठी कार्यालय किंवा महाभूलेख पोर्टलवरून अद्ययावत ७/१२ उतारा, ८-अ दाखला आणि पीक पेरा पत्रक मिळवा."
+          }
+        },
+        {
+          "step": 2,
+          "title": { "en": "Approach Nearest Bank / PACS / CSC", "mr": "नजीकच्या बँक / सोसायटी / CSC केंद्राशी संपर्क साधा" },
+          "detail": {
+            "en": "Visit a Public Sector Bank, Regional Rural Bank (RRB), District Central Cooperative Bank (DCCB), or apply online via JanSamarth portal.",
+            "mr": "राष्ट्रीयीकृत बँक, ग्रामीण बँक, जिल्हा मध्यवर्ती सहकारी बँक (DCCB) किंवा जनसमर्थ (JanSamarth) पोर्टलवर अर्ज करा."
+          }
+        },
+        {
+          "step": 3,
+          "title": { "en": "Submit Application & KYC Documents", "mr": "अर्ज व केवायसी कागदपत्रे सादर करा" },
+          "detail": {
+            "en": "Submit the KCC application form along with Aadhaar, PAN, 7/12 extract, and bank passbook. Loans up to ₹1.60 lakh (₹2 lakh under updated RBI norms for eligible accounts) require NO collateral security.",
+            "mr": "आधार, पॅन, ७/१२ उतारा व पासबुकसह KCC अर्ज जमा करा. ₹१.६० लाखांपर्यंतच्या कर्जासाठी कोणतीही तारण हमी (Collateral) आवश्यक नाही."
+          }
+        },
+        {
+          "step": 4,
+          "title": { "en": "Field Verification & Charge Creation", "mr": "क्षेत्रीय तपासणी व बोजा नोंद" },
+          "detail": {
+            "en": "The bank verifies land records and non-duplication (No-Dues check). For loans above collateral-free limits, bank charge (Boja) is noted on land records.",
+            "mr": "बँक जमीन नोंदी व थकबाकी नसल्याची खात्री करते. मर्यादेपेक्षा जास्त कर्जासाठी ७/१२ वर बँकेचा बोजा नोंदवला जातो."
+          }
+        },
+        {
+          "step": 5,
+          "title": { "en": "KCC RuPay Card Issuance & Withdrawal", "mr": "KCC कार्ड वितरण व रक्कम उचल" },
+          "detail": {
+            "en": "Receive your KCC RuPay debit card/credit limit within 14 days of complete application and withdraw funds flexibly as per seasonal crop needs.",
+            "mr": "अर्ज पूर्ण झाल्यानंतर १४ दिवसांत KCC रुपे कार्ड/कर्ज मर्यादा मंजूर होते आणि हंगामानुसार पैसे काढता येतात."
+          }
+        }
+      ]
+    },
+    {
+      "id": "long-term-equipment-loan",
+      "category": {
+        "en": "Long-Term Agricultural Equipment & Term Loan",
+        "mr": "दीर्घमुदतीचे कृषी अवजारे व भांडवली कर्ज"
+      },
+      "tenure": {
+        "en": "3 to 9 years (with 6–12 month initial moratorium)",
+        "mr": "३ ते ९ वर्षे (सुरुवातीच्या ६ ते १२ महिन्यांच्या सवलत कालावधीसह)"
+      },
+      "purpose": {
+        "en": "Capital investment for tractors, power tillers, harvesters, solar pumps, borewells, drip irrigation infrastructure, greenhouses, or farm storage sheds.",
+        "mr": "ट्रॅक्टर, पॉवर टिलर, हार्वेस्टर, सोलर पंप, बोअरवेल, ठिबक सिंचन, पॉलीहाऊस किंवा गोदाम बांधकामासाठी भांडवली गुंतवणूक."
+      },
+      "credit_limit_basis": {
+        "en": "Up to 80–85% of equipment invoice or project cost; farmer contributes 15–20% margin money (often offset by PMKSY/SMAM government subsidies).",
+        "mr": "अवजाराच्या/प्रकल्पाच्या किमतीच्या ८०–८५% पर्यंत कर्ज; १५–२०% स्व-हिस्सा (शासकीय अनुदानातून भरून निघू शकतो)."
+      },
+      "steps": [
+        {
+          "step": 1,
+          "title": { "en": "Obtain Authorized Dealer Quotation", "mr": "अधिकृत विक्रेत्याचे कोटेशन मिळवा" },
+          "detail": {
+            "en": "Collect a GST invoice/proforma quotation for the tractor, pump, or irrigation system from an authorized dealer (and MahaDBT pre-sanction if claiming subsidy).",
+            "mr": "ट्रॅक्टर, पंप किंवा सिंचन संचासाठी अधिकृत विक्रेत्याकडून जीएसटी कोटेशन घ्या (अनुदानासाठी महाडीबीटी पूर्वसंमती जोडा)."
+          }
+        },
+        {
+          "step": 2,
+          "title": { "en": "Prepare Project Report & Land Records", "mr": "प्रकल्प अहवाल व जमीन कागदपत्रे तयार करा" },
+          "detail": {
+            "en": "Banks evaluate minimum landholding viability (typically 2+ acres for tractors) and projected annual farm cash flow.",
+            "mr": "बँका किमान जमीन धारणा (ट्रॅक्टरसाठी साधारण २+ एकर) आणि वार्षिक शेती उत्पन्नाची क्षमता तपासतात."
+          }
+        },
+        {
+          "step": 3,
+          "title": { "en": "Mortgage / Hypothecation Documentation", "mr": "गहाणखत / हायपोथेकेशन प्रक्रिया" },
+          "detail": {
+            "en": "The purchased equipment is hypothecated to the bank; land mortgage is executed for high-value term loans.",
+            "mr": "खरेदी केलेले अवजार बँकेकडे तारण (Hypothecation) राहते आणि मोठ्या कर्जासाठी जमिनीचे गहाणखत केले जाते."
+          }
+        },
+        {
+          "step": 4,
+          "title": { "en": "Direct Disbursement & Half-Yearly Repayment", "mr": "थेट वितरण व सहामाही परतफेड" },
+          "detail": {
+            "en": "Bank transfers funds directly to the equipment vendor. Installments are aligned half-yearly/yearly after Kharif and Rabi harvests.",
+            "mr": "बँक रक्कम थेट विक्रेत्याच्या खात्यात जमा करते. कर्जाचे हप्ते खरीप व रब्बी काढणीनंतर सहामाही/वार्षिक ठेवता येतात."
+          }
+        }
+      ]
+    }
+  ],
+  "document_checklist": [
+    {
+      "id": "land-7-12",
+      "name": { "en": "7/12 Extract (Satbara) & 8-A Khata Extract", "mr": "७/१२ उतारा (सातबारा) व ८-अ खाते उतारा" },
+      "mandatory": true,
+      "notes": {
+        "en": "Proves land ownership, survey number, cultivable area, and current cropping pattern.",
+        "mr": "जमिनीची मालकी, गट क्रमांक, क्षेत्रफळ आणि चालू पीक पेरा सिद्ध करते."
+      }
+    },
+    {
+      "id": "identity-proof",
+      "name": { "en": "Identity Proof (Aadhaar Card / PAN Card / Voter ID)", "mr": "ओळखपत्र (आधार कार्ड / पॅन कार्ड / मतदार ओळखपत्र)" },
+      "mandatory": true,
+      "notes": {
+        "en": "Aadhaar is mandatory for interest subvention and DBT benefits.",
+        "mr": "व्याज सवलत आणि डीबीटी लाभासाठी आधार कार्ड अनिवार्य आहे."
+      }
+    },
+    {
+      "id": "income-proof",
+      "name": { "en": "Income Proof / Tehsildar Income Certificate & Bank Statement", "mr": "उत्पन्नाचा दाखला (तहसीलदार) व बँक खाते विवरण" },
+      "mandatory": true,
+      "notes": {
+        "en": "Required especially for term loans and equipment finance assessment.",
+        "mr": "दीर्घमुदतीच्या अवजार व भांडवली कर्जाच्या मूल्यांकनासाठी विशेष आवश्यक."
+      }
+    },
+    {
+      "id": "crop-plan",
+      "name": { "en": "Crop Plan & Soil Health / Cost Estimate", "mr": "पीक लागवड आराखडा व खर्चाचा अंदाज" },
+      "mandatory": true,
+      "notes": {
+        "en": "KRISHIVED's Crop Advisory report (acreage, fertilizer & irrigation cost estimate) can be attached as your seasonal crop plan.",
+        "mr": "कृषीवेदचा पीक सल्ला अहवाल (क्षेत्र, खत व सिंचन खर्च अंदाज) हंगामी पीक आराखडा म्हणून वापरता येतो."
+      }
+    },
+    {
+      "id": "no-dues",
+      "name": { "en": "No-Dues Certificate & Passport Photos (2 copies)", "mr": "थकबाकी नसल्याचा दाखला (No-Dues) व २ पासपोर्ट फोटो" },
+      "mandatory": false,
+      "notes": {
+        "en": "Needed if shifting or availing credit from a different bank/PACS.",
+        "mr": "दुसऱ्या बँकेतून किंवा सोसायटीतून कर्ज घेताना आवश्यक."
+      }
+    }
+  ],
+  "interest_subvention": {
+    "headline": {
+      "en": "Kisan Credit Card (KCC) Interest Subvention & Prompt Repayment Incentive",
+      "mr": "किसान क्रेडिट कार्ड (KCC) व्याज सवलत व वेळेवर परतफेड प्रोत्साहन"
+    },
+    "base_rate": "7.0%",
+    "prompt_repayment_incentive": "3.0%",
+    "effective_rate": "4.0%",
+    "max_limit_for_subvention": "₹3,00,000",
+    "summary": {
+      "en": "Under the Modified Interest Subvention Scheme (MISS), farmers get short-term crop loans up to ₹3 lakh at 7% p.a. On timely repayment within 1 year, an additional 3% Prompt Repayment Incentive (PRI) brings the effective interest rate down to just 4% p.a.",
+      "mr": "सुधारित व्याज सवलत योजनेअंतर्गत (MISS) ₹३ लाखांपर्यंतचे अल्पमुदतीचे पीक कर्ज ७% वार्षिक व्याजदराने मिळते. १ वर्षाच्या आत वेळेवर परतफेड केल्यास अतिरिक्त ३% प्रोत्साहन सवलत मिळून प्रभावी व्याजदर फक्त ४% राहतो."
+    },
+    "repayment_terms": {
+      "en": [
+        "Repayment due date is synced with the harvest & marketing window (typically 12 months for annual crops, up to 18 months for long-duration crops like Sugarcane).",
+        "Natural calamity restructuring: In declared drought/flood years, banks convert short-term crop loans into 3–5 year term loans while preserving interest subvention.",
+        "Personal Accident Insurance (PAIS) coverage up to ₹50,000 for death/permanent disability is bundled with KCC."
+      ],
+      "mr": [
+        "परतफेडीची मुदत पीक काढणी व विक्री कालावधीनुसार असते (साधारण १२ महिने; ऊस सारख्या दीर्घकालीन पिकांसाठी १८ महिन्यांपर्यंत).",
+        "नैसर्गिक आपत्ती पुनर्गठन: दुष्काळ किंवा अतिवृष्टी जाहीर झाल्यास बँका पीक कर्जाचे ३–५ वर्षांच्या मुदतीच्या कर्जात रूपांतर करतात.",
+        "KCC सोबत अपघात विमा संरक्षण (मृत्यू/कायम अपंगत्वासाठी ₹५०,००० पर्यंत) उपलब्ध असते."
+      ]
+    },
+    "official_links": [
+      {
+        "label": { "en": "JanSamarth National Portal for KCC", "mr": "जनसमर्थ राष्ट्रीय पोर्टल (KCC अर्ज)" },
+        "url": "https://www.jansamarth.in/"
+      },
+      {
+        "label": { "en": "NABARD KCC Scheme Guidelines", "mr": "नाबार्ड (NABARD) KCC मार्गदर्शक तत्त्वे" },
+        "url": "https://www.nabard.org/"
+      }
+    ]
+  }
+}

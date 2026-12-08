@@ -1,0 +1,10 @@
+{
+  "rows_trained": 6336,
+  "rows_evaluated": 2112,
+  "test_mape_pct": 2.56,
+  "quantiles": [
+    0.15,
+    0.5,
+    0.85
+  ]
+}

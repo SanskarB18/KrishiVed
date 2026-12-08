@@ -1,0 +1,255 @@
+[
+  {
+    "id": "pm-kisan",
+    "code": "PM-KISAN",
+    "name": {
+      "en": "Pradhan Mantri Kisan Samman Nidhi (PM-KISAN)",
+      "mr": "प्रधानमंत्री किसान सन्मान निधी (पीएम-किसान)"
+    },
+    "category": {
+      "en": "Direct Income Support",
+      "mr": "थेट उत्पन्न सहाय्य"
+    },
+    "description": {
+      "en": "Central sector scheme providing direct financial income support of ₹6,000 per year to all eligible landholding farmer families across India, payable in three equal four-monthly installments of ₹2,000 directly into Aadhaar-linked bank accounts.",
+      "mr": "देशातील सर्व पात्र भूधारक शेतकरी कुटुंबांना दरवर्षी ₹६,००० चे थेट आर्थिक उत्पन्न सहाय्य देणारी केंद्र पुरस्कृत योजना. ही रक्कम आधार-संलग्न बँक खात्यात प्रत्येकी ₹२,००० च्या तीन समान हप्त्यांमध्ये जमा केली जाते."
+    },
+    "eligibility": {
+      "en": [
+        "All landholding farmer families having cultivable landholding in their names as per land records.",
+        "Valid Aadhaar card linked with an active bank account and e-KYC completed.",
+        "Excludes institutional landholders, constitutional post holders, and income-tax payers."
+      ],
+      "mr": [
+        "जमीन नोंदीनुसार स्वतःच्या नावावर लागवडीयोग्य जमीन असलेली सर्व भूधारक शेतकरी कुटुंबे.",
+        "सक्रिय बँक खात्याशी जोडलेले वैध आधार कार्ड आणि पूर्ण झालेली ई-केवायसी (e-KYC).",
+        "संस्थात्मक जमीनधारक, घटनात्मक पदधारक आणि आयकर भरणारे नागरिक यास अपात्र आहेत."
+      ]
+    },
+    "benefits": {
+      "en": "₹6,000 per year (₹2,000 every 4 months) via Direct Benefit Transfer (DBT) to support agricultural input purchases and household liquidity.",
+      "mr": "शेती निविष्ठा खरेदी आणि कुटुंबाच्या आर्थिक आधारासाठी थेट लाभ हस्तांतरणाद्वारे (DBT) दरवर्षी ₹६,००० (दर ४ महिन्यांनी ₹२,०००)."
+    },
+    "documents": {
+      "en": [
+        "Aadhaar Card (with e-KYC)",
+        "7/12 Extract (Satbara) / Land Ownership Record",
+        "Bank Account Passbook (DBT / NPCI seeded)",
+        "Registered Mobile Number"
+      ],
+      "mr": [
+        "आधार कार्ड (ई-केवायसी सह)",
+        "७/१२ उतारा / जमीन मालकीची नोंद",
+        "बँक खात्याचे पासबुक (DBT / NPCI संलग्न)",
+        "नोंदणीकृत मोबाईल क्रमांक"
+      ]
+    },
+    "portal_url": "https://pmkisan.gov.in/",
+    "portal_label": {
+      "en": "Apply / Check Status on pmkisan.gov.in",
+      "mr": "pmkisan.gov.in वर अर्ज करा / स्थिती तपासा"
+    }
+  },
+  {
+    "id": "pmfby",
+    "code": "PMFBY",
+    "name": {
+      "en": "Pradhan Mantri Fasal Bima Yojana (PMFBY)",
+      "mr": "प्रधानमंत्री पीक विमा योजना (PMFBY)"
+    },
+    "category": {
+      "en": "Crop Insurance & Risk Protection",
+      "mr": "पीक विमा व जोखीम संरक्षण"
+    },
+    "description": {
+      "en": "Comprehensive crop insurance scheme protecting farmers against non-preventable natural risks from pre-sowing to post-harvest losses, including localized calamities (hailstorm, landslide, inundation) and mid-season adversity.",
+      "mr": "पेरणीपूर्वीपासून ते काढणीनंतरच्या नुकसानीपर्यंत अकल्पित नैसर्गिक आपत्तींपासून (गारपीट, भूस्खलन, अतिवृष्टी, दुष्काळ) शेतकऱ्यांना संरक्षण देणारी सर्वसमावेशक पीक विमा योजना."
+    },
+    "eligibility": {
+      "en": [
+        "All farmers including sharecroppers and tenant farmers growing notified crops in notified areas.",
+        "Optional for both loanee (KCC) and non-loanee farmers.",
+        "Crop sowing details must be registered on the portal before the seasonal cut-off date."
+      ],
+      "mr": [
+        "अधिसूचित क्षेत्रात अधिसूचित पिके घेणारे सर्व शेतकरी (वाटेकरी व भाडेपट्टीने शेती करणाऱ्यांसह).",
+        "कर्जदार (KCC) आणि बिगर-कर्जदार अशा दोन्ही शेतकऱ्यांसाठी ऐच्छिक.",
+        "हंगामी अंतिम मुदतीपूर्वी पीक पेरणीची नोंद पोर्टलवर करणे आवश्यक."
+      ]
+    },
+    "benefits": {
+      "en": "Heavily subsidized farmer premium cap: 2% for Kharif crops, 1.5% for Rabi crops, and 5% for commercial/horticultural crops (in Maharashtra, state subsidy often reduces farmer share further). Covers full sum insured against yield loss.",
+      "mr": "शेतकऱ्यांसाठी अत्यंत कमी विमा हप्ता: खरीप पिकांसाठी २%, रब्बी पिकांसाठी १.५% आणि नगदी/फळपिकांसाठी ५%. उर्वरित हप्ता केंद्र व राज्य सरकार भरते."
+    },
+    "documents": {
+      "en": [
+        "Aadhaar Card",
+        "7/12 Extract & 8-A Land Record",
+        "Sowing Certificate / Crop Declaration (Pera Patrak)",
+        "Bank Passbook Copy",
+        "Tenant Agreement (if applicable)"
+      ],
+      "mr": [
+        "आधार कार्ड",
+        "७/१२ उतारा आणि ८-अ जमीन नोंद",
+        "पेरणी प्रमाणपत्र / पीक पेरा पत्रक",
+        "बँक पासबुक प्रत",
+        "भाडेकरार (लागू असल्यास)"
+      ]
+    },
+    "portal_url": "https://pmfby.gov.in/",
+    "portal_label": {
+      "en": "Enroll on pmfby.gov.in",
+      "mr": "pmfby.gov.in वर नोंदणी करा"
+    }
+  },
+  {
+    "id": "shc",
+    "code": "SHC",
+    "name": {
+      "en": "Soil Health Card (SHC) Scheme",
+      "mr": "मृदा आरोग्य पत्रिका (Soil Health Card) योजना"
+    },
+    "category": {
+      "en": "Soil Testing & Nutrient Advisory",
+      "mr": "माती परीक्षण व अन्नद्रव्य सल्ला"
+    },
+    "description": {
+      "en": "Provides farmers with a Soil Health Card every 2 years assessing 12 soil parameters (N, P, K, S, Zn, Fe, B, Mn, Cu, pH, EC, Organic Carbon) along with crop-wise fertilizer dosage recommendations to reduce input costs and maintain soil fertility.",
+      "mr": "दर २ वर्षांनी शेतकऱ्यांना १२ मृदा घटकांची (N, P, K, S, सूक्ष्म अन्नद्रव्ये, pH, सेंद्रिय कर्ब) तपासणी करून मृदा आरोग्य पत्रिका दिली जाते, ज्यामुळे खतांचा अनावश्यक खर्च कमी होतो आणि जमिनीची सुपीकता टिकते."
+    },
+    "eligibility": {
+      "en": [
+        "All farmers with cultivable agricultural land across India.",
+        "Soil samples are collected grid-wise or on farmer request through local Krishi Vigyan Kendra (KVK) / Agriculture Department."
+      ],
+      "mr": [
+        "देशातील लागवडीयोग्य शेती असलेले सर्व शेतकरी पात्र.",
+        "कृषी विज्ञान केंद्र (KVK) किंवा तालुका कृषी कार्यालयामार्फत नमुने गोळा करून तपासणी केली जाते."
+      ]
+    },
+    "benefits": {
+      "en": "Free or subsidized soil nutrient testing, balanced NPK & micronutrient prescription, and 10–20% savings on chemical fertilizer expenditure.",
+      "mr": "मोफत किंवा अनुदानित माती परीक्षण, संतुलित NPK व सूक्ष्म अन्नद्रव्य शिफारस, आणि रासायनिक खतांच्या खर्चात १० ते २०% बचत."
+    },
+    "documents": {
+      "en": [
+        "Aadhaar Card",
+        "7/12 Extract / Land Survey Number",
+        "Soil Sample Submission Form",
+        "Mobile Number for SMS Card Delivery"
+      ],
+      "mr": [
+        "आधार कार्ड",
+        "७/१२ उतारा / गट क्रमांक",
+        "माती नमुना सादरीकरण अर्ज",
+        "एसएमएस साठी मोबाईल क्रमांक"
+      ]
+    },
+    "portal_url": "https://soilhealth.dac.gov.in/",
+    "portal_label": {
+      "en": "View / Request Card on soilhealth.dac.gov.in",
+      "mr": "soilhealth.dac.gov.in वर पत्रिका पहा"
+    }
+  },
+  {
+    "id": "pmksy",
+    "code": "PMKSY",
+    "name": {
+      "en": "Pradhan Mantri Krishi Sinchayee Yojana (PMKSY — Per Drop More Crop)",
+      "mr": "प्रधानमंत्री कृषी सिंचन योजना (PMKSY — प्रति थेंब अधिक पीक)"
+    },
+    "category": {
+      "en": "Micro-Irrigation & Water Efficiency",
+      "mr": "सूक्ष्म सिंचन व जलसंधारण"
+    },
+    "description": {
+      "en": "Promotes water-use efficiency at the farm level through subsidized Drip and Sprinkler micro-irrigation systems, farm ponds, and water harvesting structures under the 'Har Khet Ko Pani' & 'Per Drop More Crop' mission.",
+      "mr": "'हर खेत को पाणी' आणि 'प्रति थेंब अधिक पीक' या मोहिमेअंतर्गत ठिबक व तुषार सिंचन संच, शेततळे आणि जलसंधारण कामांसाठी अनुदान देणारी योजना."
+    },
+    "eligibility": {
+      "en": [
+        "Farmers owning cultivable land with an assured water source (well, borewell, canal, or farm pond).",
+        "Higher subsidy priority for small & marginal farmers, SC/ST farmers, and drought-prone districts.",
+        "Available up to 5 hectares per beneficiary."
+      ],
+      "mr": [
+        "स्वतःची शेती आणि सिंचनाचा शाश्वत स्रोत (विहीर, बोअरवेल, कालवा किंवा शेततळे) असलेले शेतकरी.",
+        "अल्प व अत्यल्प भूधारक, अनुसूचित जाती/जमाती आणि दुष्काळप्रवण भागातील शेतकऱ्यांना प्राधान्य.",
+        "प्रति लाभार्थी ५ हेक्टरपर्यंत क्षेत्रासाठी लाभ घेता येतो."
+      ]
+    },
+    "benefits": {
+      "en": "55% subsidy for small & marginal farmers and 45% subsidy for other farmers on BIS-certified Drip & Sprinkler irrigation systems (plus additional state top-up subsidies up to 75–80% in states like Maharashtra via MahaDBT).",
+      "mr": "ठिबक व तुषार सिंचन संचावर अल्प व अत्यल्प भूधारक शेतकऱ्यांना ५५% व इतर शेतकऱ्यांना ४५% केंद्र अनुदान (महाराष्ट्रात महाडीबीटी अंतर्गत अतिरिक्त राज्य अनुदानासह ७५–८०% पर्यंत लाभ)."
+    },
+    "documents": {
+      "en": [
+        "Aadhaar Card",
+        "7/12 Extract & 8-A Certificate",
+        "Water Source Availability Proof",
+        "Bank Passbook & Quotation from Approved Micro-Irrigation Dealer"
+      ],
+      "mr": [
+        "आधार कार्ड",
+        "७/१२ उतारा व ८-अ दाखला",
+        "पाणी उपलब्धतेचा दाखला",
+        "बँक पासबुक आणि अधिकृत विक्रेत्याचे कोटेशन"
+      ]
+    },
+    "portal_url": "https://pmksy.gov.in/",
+    "portal_label": {
+      "en": "Visit Official Portal pmksy.gov.in",
+      "mr": "अधिकृत पोर्टल pmksy.gov.in ला भेट द्या"
+    }
+  },
+  {
+    "id": "e-nam",
+    "code": "e-NAM",
+    "name": {
+      "en": "National Agriculture Market (e-NAM)",
+      "mr": "राष्ट्रीय कृषी बाजार (ई-नाम / e-NAM)"
+    },
+    "category": {
+      "en": "Digital APMC Market Access",
+      "mr": "डिजिटल बाजारपेठ व ई-लिलाव"
+    },
+    "description": {
+      "en": "Pan-India electronic trading portal networking existing APMC mandis to create a unified national market for agricultural commodities with transparent online bidding, quality assaying, and direct bank settlement.",
+      "mr": "देशभरातील कृषी उत्पन्न बाजार समित्या (APMC) एकत्र जोडून शेतकऱ्यांना पारदर्शक ई-लिलाव, गुणवत्ता तपासणी आणि थेट बँक खात्यात पेमेंट देणारी डिजिटल बाजार प्रणाली."
+    },
+    "eligibility": {
+      "en": [
+        "Any farmer bringing produce to an e-NAM integrated APMC mandi or registered FPO.",
+        "Valid bank account and Aadhaar/Kisan ID for online registration."
+      ],
+      "mr": [
+        "ई-नाम संलग्न बाजार समितीत शेतमाल आणणारे सर्व शेतकरी किंवा शेतकरी उत्पादक कंपनी (FPO).",
+        "ऑनलाईन नोंदणीसाठी आधार कार्ड व बँक खाते आवश्यक."
+      ]
+    },
+    "benefits": {
+      "en": "Competitive price discovery across multiple buyers, elimination of middlemen opacity, free quality assaying, and faster direct digital payment.",
+      "mr": "अनेक खरेदीदारांमुळे स्पर्धात्मक दर, मध्यस्थांशिवाय पारदर्शक व्यवहार, मोफत प्रतवारी तपासणी आणि थेट ऑनलाईन पेमेंट."
+    },
+    "documents": {
+      "en": [
+        "Aadhaar Card",
+        "Bank Account Details (IFSC & Account No.)",
+        "Mobile Number",
+        "APMC Mandi Gate Pass at Produce Arrival"
+      ],
+      "mr": [
+        "आधार कार्ड",
+        "बँक खाते तपशील (IFSC व खाते क्रमांक)",
+        "मोबाईल क्रमांक",
+        "बाजार समिती प्रवेश पावती (गेट पास)"
+      ]
+    },
+    "portal_url": "https://www.enam.gov.in/",
+    "portal_label": {
+      "en": "Explore Mandis on enam.gov.in",
+      "mr": "enam.gov.in वर बाजारभाव पहा"
+    }
+  }
+]
