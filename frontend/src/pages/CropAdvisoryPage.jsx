@@ -678,7 +678,7 @@ export default function CropAdvisoryPage() {
             <p className="section-subtitle">{t("advisory.mod6Sub")}</p>
           </div>
         </div>
-        <div className="input-grid-two">
+        <div className="grid-two-even">
           {advisoryData.crop_advantages.map((adv) => (
             <div key={adv.key} className="metric-box" style={{ background: "#ffffff", borderColor: "#bbf7d0" }}>
               <div style={{ fontWeight: 700, color: "var(--forest-900)", marginBlockEnd: "0.3rem" }}>
@@ -708,7 +708,7 @@ export default function CropAdvisoryPage() {
             <p className="section-subtitle">{t("advisory.mod7Sub")}</p>
           </div>
         </div>
-        <div className="input-grid-two">
+        <div className="grid-two-even">
           {advisoryData.risks_and_limitations.map((risk) => (
             <div key={risk.key} className="metric-box" style={{ background: "#ffffff", borderColor: "#fde68a" }}>
               <div style={{ fontWeight: 700, color: "#92400e", marginBlockEnd: "0.3rem" }}>

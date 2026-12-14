@@ -31,7 +31,7 @@ const DEFAULT_FARMER_INPUT = {
   budget_inr: 35000,
 };
 
-const STORAGE_KEY = "krishived_session_v2";
+const STORAGE_KEY = "krishived_session_v3";
 
 function loadInitialState() {
   try {
@@ -54,7 +54,7 @@ export function AppProvider({ children }) {
   const [farmerInput, setFarmerInput] = useState(saved?.farmerInput || DEFAULT_FARMER_INPUT);
   const [weatherMeta, setWeatherMeta] = useState(
     saved?.weatherMeta || {
-      source: "regional-climatology-fallback",
+      source: "open-meteo",
       isLive: false,
       fallbackReason: null,
       locationMode: "district",
@@ -67,7 +67,6 @@ export function AppProvider({ children }) {
         en: "No significant rain expected in the next 7 days",
         mr: "पुढील ७ दिवसांत लक्षणीय पावसाची शक्यता नाही",
       },
-      dailyForecast: [],
       fetchedAt: null,
     }
   );
@@ -140,48 +139,58 @@ export function AppProvider({ children }) {
     setFarmerInput((prev) => ({ ...prev, [field]: value }));
   }, []);
 
-  const runRecommendation = useCallback(async (overrideInput, notify = false) => {
-    setLoadingRec(true);
-    setErrorMsg(null);
-    const payload = overrideInput || farmerRef.current;
-    try {
-      const res = await fetch("/api/recommend", {
-        method: "POST",
-        headers: { "Content-Type": "application/json" },
-        body: JSON.stringify(payload),
-      });
-      if (!res.ok) throw new Error("Recommendation request failed");
-      const data = await res.json();
-      setRecommendation(data);
-      if (data.top_crops?.length) {
-        setActiveCropKey((prev) =>
-          data.top_crops.some((c) => c.crop_key === prev) ? prev : data.top_crops[0].crop_key
-        );
-      }
-      if (notify) {
-        const tr = getTranslator(language);
-        showToast("success", tr("input.recSuccessToast"));
-      }
-      return data;
-    } catch (err) {
-      setErrorMsg(err.message);
-      showToast("error", err.message);
-      return null;
-    } finally {
-      setLoadingRec(false);
-    }
-  }, [language, showToast]);
-
-  const fetchDistricts = useCallback(async () => {
-    try {
-      const res = await fetch("/api/weather/districts");
-      if (res.ok) {
+  const runRecommendation = useCallback(
+    async (overrideInput, notify = false) => {
+      setLoadingRec(true);
+      setErrorMsg(null);
+      const payload = overrideInput || farmerRef.current;
+      try {
+        const res = await fetch("/api/recommend", {
+          method: "POST",
+          headers: { "Content-Type": "application/json" },
+          body: JSON.stringify(payload),
+        });
+        if (!res.ok) throw new Error("Recommendation request failed");
         const data = await res.json();
-        setDistricts(data.districts || []);
+        setRecommendation(data);
+        if (data.top_crops?.length) {
+          setActiveCropKey((prev) =>
+            data.top_crops.some((c) => c.crop_key === prev) ? prev : data.top_crops[0].crop_key
+          );
+        }
+        if (notify) {
+          const tr = getTranslator(language);
+          showToast("success", tr("input.recSuccessToast"));
+        }
+        return data;
+      } catch (err) {
+        setErrorMsg(err.message);
+        showToast("error", err.message);
+        return null;
+      } finally {
+        setLoadingRec(false);
       }
-    } catch {
-      // ignore on cold startup
+    },
+    [language, showToast]
+  );
+
+  const fetchDistrictsWithRetry = useCallback(async (retries = 3) => {
+    for (let attempt = 0; attempt < retries; attempt++) {
+      try {
+        const res = await fetch("/api/weather/districts");
+        if (res.ok) {
+          const data = await res.json();
+          if (data.districts?.length) {
+            setDistricts(data.districts);
+            return data.districts;
+          }
+        }
+      } catch {
+        // backend may still be starting up
+      }
+      await new Promise((r) => setTimeout(r, 1200 * (attempt + 1)));
     }
+    return [];
   }, []);
 
   const syncWeather = useCallback(
@@ -193,6 +202,19 @@ export function AppProvider({ children }) {
       const currentInput = farmerRef.current;
       const targetMode = mode || (lat != null && lon != null && !district ? "gps" : "district");
       const targetSeason = season || currentInput.season;
+      const targetDistrict = district || currentInput.district;
+
+      // Optimistic district & soil update so dropdown never snaps back while fetching
+      if (targetMode === "district" && targetDistrict) {
+        setLocationMode("district");
+        setGpsStatus((prev) => (prev === "active" ? "idle" : prev));
+        setFarmerInput((prev) => ({
+          ...prev,
+          district: targetDistrict,
+          soil_type: soilOverride || prev.soil_type,
+          season: targetSeason,
+        }));
+      }
 
       try {
         const params = new URLSearchParams();
@@ -203,7 +225,7 @@ export function AppProvider({ children }) {
           params.set("lat", String(lat));
           params.set("lon", String(lon));
         } else {
-          params.set("district", district || currentInput.district);
+          params.set("district", targetDistrict);
         }
 
         const res = await fetch(`/api/weather/current?${params.toString()}`);
@@ -213,7 +235,6 @@ export function AppProvider({ children }) {
         }
         const w = await res.json();
 
-        // Discard stale responses if a newer weather request was initiated
         if (seqId !== weatherSeqRef.current) return null;
 
         setLocationMode(w.location_mode || targetMode);
@@ -250,7 +271,6 @@ export function AppProvider({ children }) {
           nearestDistanceKm: w.nearest_distance_km ?? 0,
           conditionBilingual: w.weather_condition,
           rainWindowBilingual: w.rain_expected_window,
-          dailyForecast: w.daily_forecast || [],
           fetchedAt: w.fetched_at,
         });
 
@@ -259,7 +279,7 @@ export function AppProvider({ children }) {
           showToast(
             w.is_live ? "success" : "warning",
             targetMode === "gps"
-              ? tr("weather.gpsActiveMsg")
+              ? `${tr("weather.gpsActiveMsg")} (${w.district})`
               : `${tr("weather.districtSyncedMsg")} (${language === "mr" ? w.district_mr : w.district})`
           );
         }
@@ -271,7 +291,7 @@ export function AppProvider({ children }) {
       } catch (err) {
         if (seqId === weatherSeqRef.current) {
           setErrorMsg(err.message);
-          showToast("error", err.message);
+          if (notify) showToast("error", err.message);
         }
         return null;
       } finally {
@@ -292,74 +312,107 @@ export function AppProvider({ children }) {
     }
 
     setGpsStatus("locating");
+
+    const onSuccess = async (pos) => {
+      setGpsStatus("active");
+      await syncWeather({
+        mode: "gps",
+        lat: pos.coords.latitude,
+        lon: pos.coords.longitude,
+        season: farmerRef.current.season,
+        autoRecommend: true,
+        notify: true,
+      });
+    };
+
+    const handleFailure = (err) => {
+      if (err?.code === 1) {
+        setGpsStatus("denied");
+        showToast("error", tr("weather.gpsDenied"));
+      } else if (err?.code === 3) {
+        setGpsStatus("timeout");
+        showToast("error", tr("weather.gpsTimeout"));
+      } else {
+        setGpsStatus("unavailable");
+        showToast("error", tr("weather.gpsUnavailable"));
+      }
+    };
+
+    // Try high accuracy first; on desktop/Windows without GPS hardware, retry automatically with network-assisted location
     navigator.geolocation.getCurrentPosition(
-      async (pos) => {
-        setGpsStatus("active");
-        await syncWeather({
-          mode: "gps",
-          lat: pos.coords.latitude,
-          lon: pos.coords.longitude,
-          season: farmerRef.current.season,
-          autoRecommend: true,
-          notify: true,
-        });
-      },
+      onSuccess,
       (err) => {
         if (err?.code === 1) {
-          setGpsStatus("denied");
-          showToast("error", tr("weather.gpsDenied"));
-        } else if (err?.code === 3) {
-          setGpsStatus("timeout");
-          showToast("error", tr("weather.gpsTimeout"));
-        } else {
-          setGpsStatus("unavailable");
-          showToast("error", tr("weather.gpsUnavailable"));
+          handleFailure(err);
+          return;
         }
+        navigator.geolocation.getCurrentPosition(onSuccess, handleFailure, {
+          enableHighAccuracy: false,
+          timeout: 12000,
+          maximumAge: 0,
+        });
       },
-      { enableHighAccuracy: true, timeout: 10000, maximumAge: 60000 }
+      { enableHighAccuracy: true, timeout: 7000, maximumAge: 0 }
     );
   }, [language, showToast, syncWeather]);
 
-  const fetchAdvisory = useCallback(
-    async (cropKey, irrMethodOverride = null) => {
-      setLoadingAdvisory(true);
-      setErrorMsg(null);
-      try {
-        const q = irrMethodOverride
-          ? `?irrigation_method_override=${encodeURIComponent(irrMethodOverride)}`
-          : "";
-        const res = await fetch(`/api/advisory/${encodeURIComponent(cropKey)}${q}`, {
-          method: "POST",
-          headers: { "Content-Type": "application/json" },
-          body: JSON.stringify(farmerRef.current),
-        });
-        if (!res.ok) throw new Error("Advisory load failed");
-        const data = await res.json();
-        setActiveCropKey(cropKey);
-        setAdvisoryData(data);
-        return data;
-      } catch (err) {
-        setErrorMsg(err.message);
-        return null;
-      } finally {
-        setLoadingAdvisory(false);
-      }
-    },
-    []
-  );
+  const fetchAdvisory = useCallback(async (cropKey, irrMethodOverride = null) => {
+    setLoadingAdvisory(true);
+    setErrorMsg(null);
+    try {
+      const q = irrMethodOverride
+        ? `?irrigation_method_override=${encodeURIComponent(irrMethodOverride)}`
+        : "";
+      const res = await fetch(`/api/advisory/${encodeURIComponent(cropKey)}${q}`, {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify(farmerRef.current),
+      });
+      if (!res.ok) throw new Error("Advisory load failed");
+      const data = await res.json();
+      setActiveCropKey(cropKey);
+      setAdvisoryData(data);
+      return data;
+    } catch (err) {
+      setErrorMsg(err.message);
+      return null;
+    } finally {
+      setLoadingAdvisory(false);
+    }
+  }, []);
 
   useEffect(() => {
-    fetchDistricts();
-    // Sync live weather on startup so initial state is never stuck on static values
-    syncWeather({
-      mode: locationMode,
-      district: locationMode === "district" ? farmerInput.district : undefined,
-      lat: locationMode === "gps" ? farmerInput.latitude : undefined,
-      lon: locationMode === "gps" ? farmerInput.longitude : undefined,
-      season: farmerInput.season,
-      autoRecommend: true,
-      notify: false,
-    });
+    let cancelled = false;
+    (async () => {
+      await fetchDistrictsWithRetry(3);
+      if (cancelled) return;
+      const res = await syncWeather({
+        mode: locationMode,
+        district: locationMode === "district" ? farmerInput.district : undefined,
+        lat: locationMode === "gps" ? farmerInput.latitude : undefined,
+        lon: locationMode === "gps" ? farmerInput.longitude : undefined,
+        season: farmerInput.season,
+        autoRecommend: true,
+        notify: false,
+      });
+      if (!res && !cancelled) {
+        await new Promise((r) => setTimeout(r, 1500));
+        if (!cancelled) {
+          await syncWeather({
+            mode: locationMode,
+            district: locationMode === "district" ? farmerInput.district : undefined,
+            lat: locationMode === "gps" ? farmerInput.latitude : undefined,
+            lon: locationMode === "gps" ? farmerInput.longitude : undefined,
+            season: farmerInput.season,
+            autoRecommend: true,
+            notify: false,
+          });
+        }
+      }
+    })();
+    return () => {
+      cancelled = true;
+    };
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, []);
 

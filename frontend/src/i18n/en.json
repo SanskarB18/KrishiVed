@@ -5,9 +5,6 @@
     "tagline": "Explainable AI-Based Agricultural Decision Support System (ADSS)"
   },
   "nav": {
-    "sectionPlatform": "Decision Platform",
-    "sectionPolicy": "Finance & Welfare",
-    "dashboard": "Overview & Weather",
     "recommend": "Crop Recommendation",
     "advisory": "Crop Advisory",
     "schemes": "Government Schemes",
@@ -130,6 +127,7 @@
     "quickActionAdvisory": "Inspect Top Advisory",
     "quickActionSchemes": "Explore Subsidies",
     "quickActionLoans": "KCC Loan Checklist",
+    "benchmarkTitle": "ML Model Evaluation Benchmark (2,200 Samples · 22 Crops)",
     "top5Title": "Top 5 Ranked Crop Recommendations",
     "top5Subtitle": "Scored by Random Forest probability blended with soil texture, season, water availability, and budget constraints. Select any crop for full 7-module advisory.",
     "rank": "RANK",

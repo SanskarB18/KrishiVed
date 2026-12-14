@@ -1,5 +1,5 @@
 import React, { useState } from "react";
-import { CloudSun, MapPin, Navigation, RefreshCw, Sparkles } from "lucide-react";
+import { CloudSun, Compass, MapPin, Navigation, RefreshCw, Sparkles } from "lucide-react";
 import { useApp } from "../context/AppContext";
 import { pickLang } from "../i18n";
 
@@ -30,6 +30,45 @@ const NPK_PRESETS = {
     { key: "veryHigh", label: "Very High (85+)", labelMr: "अति जास्त (८५+)", val: 110 },
   ],
 };
+
+const FALLBACK_DISTRICTS = [
+  { district: "Pune", district_mr: "पुणे" },
+  { district: "Ahilyanagar", district_mr: "अहिल्यानगर" },
+  { district: "Akola", district_mr: "अकोला" },
+  { district: "Amravati", district_mr: "अमरावती" },
+  { district: "Beed", district_mr: "बीड" },
+  { district: "Bhandara", district_mr: "भंडारा" },
+  { district: "Buldhana", district_mr: "बुलढाणा" },
+  { district: "Chandrapur", district_mr: "चंद्रपूर" },
+  { district: "Chhatrapati Sambhajinagar", district_mr: "छत्रपती संभाजीनगर" },
+  { district: "Dharashiv", district_mr: "धाराशिव" },
+  { district: "Dhule", district_mr: "धुळे" },
+  { district: "Gadchiroli", district_mr: "गडचिरोली" },
+  { district: "Gondia", district_mr: "गोंदिया" },
+  { district: "Hingoli", district_mr: "हिंगोली" },
+  { district: "Jalgaon", district_mr: "जळगाव" },
+  { district: "Jalna", district_mr: "जालना" },
+  { district: "Kolhapur", district_mr: "कोल्हापूर" },
+  { district: "Latur", district_mr: "लातूर" },
+  { district: "Mumbai City", district_mr: "मुंबई शहर" },
+  { district: "Mumbai Suburban", district_mr: "मुंबई उपनगर" },
+  { district: "Nagpur", district_mr: "नागपूर" },
+  { district: "Nanded", district_mr: "नांदेड" },
+  { district: "Nandurbar", district_mr: "नंदुरबार" },
+  { district: "Nashik", district_mr: "नाशिक" },
+  { district: "Palghar", district_mr: "पालघर" },
+  { district: "Parbhani", district_mr: "परभणी" },
+  { district: "Raigad", district_mr: "रायगड" },
+  { district: "Ratnagiri", district_mr: "रत्नागिरी" },
+  { district: "Sangli", district_mr: "सांगली" },
+  { district: "Satara", district_mr: "सातारा" },
+  { district: "Sindhudurg", district_mr: "सिंधुदुर्ग" },
+  { district: "Solapur", district_mr: "सोलापूर" },
+  { district: "Thane", district_mr: "ठाणे" },
+  { district: "Wardha", district_mr: "वर्धा" },
+  { district: "Washim", district_mr: "वाशिम" },
+  { district: "Yavatmal", district_mr: "यवतमाळ" },
+];
 
 function closestPresetVal(current, list) {
   let best = list[0];
@@ -63,9 +102,12 @@ export default function FarmerInputPanel() {
 
   const [validationErr, setValidationErr] = useState(null);
 
+  const districtList = districts.length ? districts : FALLBACK_DISTRICTS;
+  const locationDisplay = pickLang(weatherMeta.locationLabel, language) || farmerInput.district;
+
   const handleDistrictChange = async (e) => {
     const dist = e.target.value;
-    const match = districts.find((d) => d.district === dist);
+    const match = districtList.find((d) => d.district === dist);
     await syncWeather({
       mode: "district",
       district: dist,
@@ -115,13 +157,35 @@ export default function FarmerInputPanel() {
           </h2>
           <p className="section-subtitle">{t("input.sectionSubtitle")}</p>
         </div>
-        <span className={`status-chip ${weatherMeta.isLive ? "live" : "fallback"}`}>
-          <span className={weatherMeta.isLive ? "live-dot" : "fallback-dot"} aria-hidden="true" />
-          <span>
-            {t("input.sourceLabel")}: <strong>{weatherMeta.source}</strong>
+
+        <div style={{ display: "flex", flexWrap: "wrap", gap: "0.45rem", alignItems: "center" }}>
+          <span className={`status-chip ${weatherMeta.isLive ? "live" : "fallback"}`}>
+            <span className={weatherMeta.isLive ? "live-dot" : "fallback-dot"} aria-hidden="true" />
+            <span>{weatherMeta.isLive ? t("weather.liveBadge") : t("weather.fallbackBadge")}</span>
           </span>
-        </span>
+          <span className="pill-badge tabular-nums">
+            <Compass size={13} aria-hidden="true" />
+            <span>
+              {locationMode === "gps" ? t("weather.gpsMode") : t("weather.districtMode")}: {locationDisplay} (
+              {Number(farmerInput.latitude).toFixed(3)}°N, {Number(farmerInput.longitude).toFixed(3)}°E)
+            </span>
+          </span>
+        </div>
       </div>
+
+      {/* GPS Permission/Error Feedback Banner */}
+      {(gpsStatus === "denied" || gpsStatus === "unavailable" || gpsStatus === "timeout") && (
+        <div className="smart-alert warning" role="alert" style={{ marginBlockEnd: "1rem" }}>
+          <MapPin size={18} style={{ flexShrink: 0, marginTop: 2 }} aria-hidden="true" />
+          <span>
+            {gpsStatus === "denied"
+              ? t("weather.gpsDenied")
+              : gpsStatus === "timeout"
+              ? t("weather.gpsTimeout")
+              : t("weather.gpsUnavailable")}
+          </span>
+        </div>
+      )}
 
       {validationErr && (
         <div className="smart-alert error" role="alert" style={{ marginBlockEnd: "1rem" }}>
@@ -178,7 +242,7 @@ export default function FarmerInputPanel() {
                   value={farmerInput.district}
                   onChange={handleDistrictChange}
                 >
-                  {(districts.length ? districts : [{ district: "Pune", district_mr: "पुणे" }]).map((d) => (
+                  {districtList.map((d) => (
                     <option key={d.district} value={d.district}>
                       {language === "mr" ? `${d.district_mr} (${d.district})` : d.district}
                     </option>

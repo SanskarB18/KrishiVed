@@ -1,12 +1,14 @@
 """
 Weather Telemetry & Smart Rain-Window Engine.
 Supports keyless Open-Meteo real-time + 7-day forecast (primary), optional OpenWeatherMap
-(via KRISHIVED_OPENWEATHER_API_KEY), reverse-geocoding for GPS coordinates, and
-zone/district-calibrated regional climatology fallback when offline.
+(via KRISHIVED_OPENWEATHER_API_KEY), parallel Nominatim reverse-geocoding for exact
+Maharashtra administrative district identification in GPS mode, and district-calibrated
+regional climatology fallback when offline.
 """
 
 from __future__ import annotations
 
+import asyncio
 import json
 import logging
 import math
@@ -65,12 +67,18 @@ def haversine_km(lat1: float, lon1: float, lat2: float, lon2: float) -> float:
 
 
 def find_district_by_name(district_name: str) -> Optional[dict]:
-    target = district_name.strip().lower()
+    if not district_name:
+        return None
+    cleaned = district_name.strip().lower()
+    for suffix in (" district", " taluka", " division", " city"):
+        if cleaned.endswith(suffix):
+            cleaned = cleaned[: -len(suffix)].strip()
+
     for d in load_districts():
-        if d["district"].lower() == target:
+        if d["district"].lower() == cleaned:
             return d
         for alias in d.get("aliases", []):
-            if alias.lower() == target:
+            if alias.lower() == cleaned:
                 return d
     return None
 
@@ -91,7 +99,6 @@ def resolve_location(
     """
     Strictly separates GPS coordinates from manual district selection so a selected
     district never falls back to Pune, and GPS coordinates never get overwritten by Pune.
-    Returns (resolved_mode, district_record, lat, lon, distance_to_district_km).
     """
     if mode == "gps" or (latitude is not None and longitude is not None and not district):
         if latitude is None or longitude is None:
@@ -105,43 +112,53 @@ def resolve_location(
             raise ValueError(f"Unknown Maharashtra district '{district}'.")
         return "district", rec, float(rec["lat"]), float(rec["lon"]), 0.0
 
-    # Default initial view if nothing supplied at all: Pune district
     default_rec = find_district_by_name("Pune") or load_districts()[0]
     return "district", default_rec, float(default_rec["lat"]), float(default_rec["lon"]), 0.0
 
 
-async def _reverse_geocode_place(lat: float, lon: float) -> Optional[str]:
-    """Best-effort human-readable place name for GPS coordinates."""
+async def _reverse_geocode_gps(lat: float, lon: float) -> tuple[Optional[str], Optional[dict]]:
+    """
+    Reverse-geocodes GPS coordinates via Nominatim to extract:
+    1. Human-readable locality/city + state label
+    2. Exact Maharashtra administrative district (`state_district` / `county` / `city`),
+       avoiding Haversine border errors (e.g., Baramati is in Pune district, not Satara).
+    """
     try:
-        async with httpx.AsyncClient(timeout=3.5, headers={"User-Agent": "KRISHIVED-ADSS/1.0"}) as client:
+        async with httpx.AsyncClient(
+            timeout=4.0,
+            headers={"User-Agent": "KRISHIVED-ADSS/1.0 (agricultural-dss)"},
+        ) as client:
             resp = await client.get(
                 "https://nominatim.openstreetmap.org/reverse",
-                params={"format": "jsonv2", "lat": lat, "lon": lon, "zoom": 10},
+                params={"format": "jsonv2", "lat": round(lat, 5), "lon": round(lon, 5), "zoom": 10},
             )
-            if resp.status_code == 200:
-                data = resp.json()
-                addr = data.get("address", {})
-                place = (
-                    addr.get("city")
-                    or addr.get("town")
-                    or addr.get("village")
-                    or addr.get("county")
-                    or addr.get("state_district")
-                )
-                state = addr.get("state")
-                if place and state:
-                    return f"{place}, {state}"
-                if place:
-                    return str(place)
+            if resp.status_code != 200:
+                return None, None
+            addr = resp.json().get("address", {})
+
+            matched_dist = None
+            for field in ("state_district", "county", "city", "town"):
+                cand = addr.get(field)
+                if cand:
+                    matched_dist = find_district_by_name(str(cand))
+                    if matched_dist:
+                        break
+
+            place = (
+                addr.get("city")
+                or addr.get("town")
+                or addr.get("village")
+                or addr.get("county")
+                or addr.get("state_district")
+            )
+            state = addr.get("state")
+            label = f"{place}, {state}" if (place and state) else (str(place) if place else None)
+            return label, matched_dist
     except Exception:
-        return None
-    return None
+        return None, None
 
 
 def _compute_rain_window(daily_probs: list[float], daily_sums: list[float]) -> tuple[dict, float, float]:
-    """
-    Derives an honest day-window range (e.g., '3–5 days') instead of false exact-date promises.
-    """
     rainy_days = [
         idx + 1
         for idx, (p, s) in enumerate(zip(daily_probs, daily_sums))
@@ -159,17 +176,11 @@ def _compute_rain_window(daily_probs: list[float], daily_sums: list[float]) -> t
         first_day = rainy_days[0]
         last_day = min(7, max(first_day + 2, rainy_days[-1]))
         if first_day == 1:
-            window = {
-                "en": f"1–{min(3, last_day)} days",
-                "mr": f"१–{min(3, last_day)} दिवसांत",
-            }
+            window = {"en": f"1–{min(3, last_day)} days", "mr": f"१–{min(3, last_day)} दिवसांत"}
         else:
             lo = max(1, first_day - 1)
             hi = min(7, max(lo + 2, last_day))
-            window = {
-                "en": f"{lo}–{hi} days",
-                "mr": f"{lo}–{hi} दिवसांत",
-            }
+            window = {"en": f"{lo}–{hi} days", "mr": f"{lo}–{hi} दिवसांत"}
 
     return window, round(float(next_5_prob), 1), round(float(next_5_sum), 1)
 
@@ -204,6 +215,7 @@ def _build_regional_fallback(
     dist_km: float,
     season: str,
     reason: str,
+    gps_place: Optional[str] = None,
 ) -> dict:
     season_baselines = {
         "Kharif": {"temp": 27.6, "hum": 74.0, "rain_24h": 5.2, "press": 1007.5, "cloud": 62.0, "wmo": 2, "prob_5d": 68.0, "sum_5d": 28.0},
@@ -245,8 +257,8 @@ def _build_regional_fallback(
     window, prob_5d, sum_5d = _compute_rain_window(probs, sums)
     loc_label = (
         {
-            "en": f"GPS ({lat:.3f}°N, {lon:.3f}°E) · Near {ref_rec['district']}",
-            "mr": f"GPS ({lat:.3f}°N, {lon:.3f}°E) · {ref_rec['district_mr']} जवळ",
+            "en": gps_place or f"GPS ({lat:.3f}°N, {lon:.3f}°E) · {ref_rec['district']}",
+            "mr": gps_place or f"GPS ({lat:.3f}°N, {lon:.3f}°E) · {ref_rec['district_mr']}",
         }
         if resolved_mode == "gps"
         else {"en": ref_rec["district"], "mr": ref_rec["district_mr"]}
@@ -280,6 +292,34 @@ def _build_regional_fallback(
     }
 
 
+async def _fetch_open_meteo_payload(lat: float, lon: float) -> dict:
+    params = {
+        "latitude": round(lat, 5),
+        "longitude": round(lon, 5),
+        "current": "temperature_2m,relative_humidity_2m,precipitation,weather_code,cloud_cover,surface_pressure,wind_speed_10m",
+        "daily": "weather_code,temperature_2m_max,temperature_2m_min,precipitation_sum,precipitation_probability_max",
+        "forecast_days": 7,
+        "timezone": "Asia/Kolkata",
+    }
+    timeout = max(10.0, settings.weather_timeout_seconds)
+    last_exc = None
+    for attempt in range(2):
+        try:
+            async with httpx.AsyncClient(
+                timeout=timeout,
+                http2=False,
+                headers={"User-Agent": "KRISHIVED-ADSS/1.0"},
+            ) as client:
+                resp = await client.get("https://api.open-meteo.com/v1/forecast", params=params)
+                resp.raise_for_status()
+                return resp.json()
+        except Exception as exc:
+            last_exc = exc
+            if attempt == 0:
+                await asyncio.sleep(0.35)
+    raise last_exc
+
+
 async def fetch_weather(
     district: Optional[str] = None,
     latitude: Optional[float] = None,
@@ -293,20 +333,6 @@ async def fetch_weather(
         longitude=longitude,
         mode=mode,
     )
-    seasonal_rain = ref_rec["seasonal_rainfall_mm"].get(season, ref_rec["seasonal_rainfall_mm"]["Kharif"])
-
-    gps_place = None
-    if resolved_mode == "gps":
-        gps_place = await _reverse_geocode_place(lat, lon)
-
-    loc_label = (
-        {
-            "en": gps_place or f"GPS ({lat:.3f}°N, {lon:.3f}°E · Near {ref_rec['district']})",
-            "mr": gps_place or f"GPS ({lat:.3f}°N, {lon:.3f}°E · {ref_rec['district_mr']} जवळ)",
-        }
-        if resolved_mode == "gps"
-        else {"en": ref_rec["district"], "mr": ref_rec["district_mr"]}
-    )
 
     # 1. Try OpenWeatherMap if explicitly configured
     if settings.weather_provider == "openweather" and settings.openweather_api_key:
@@ -319,12 +345,13 @@ async def fetch_weather(
                 r.raise_for_status()
                 d = r.json()
                 cond_en = d["weather"][0]["description"].title()
+                seasonal_rain = ref_rec["seasonal_rainfall_mm"].get(season, ref_rec["seasonal_rainfall_mm"]["Kharif"])
                 return {
                     "source": "openweather",
                     "is_live": True,
                     "fallback_reason": None,
                     "location_mode": resolved_mode,
-                    "location_label": loc_label,
+                    "location_label": {"en": ref_rec["district"], "mr": ref_rec["district_mr"]},
                     "district": ref_rec["district"],
                     "district_mr": ref_rec["district_mr"],
                     "zone": ref_rec.get("zone", "Maharashtra"),
@@ -348,60 +375,70 @@ async def fetch_weather(
         except Exception as exc:
             logger.warning("OpenWeather lookup failed for (%s, %s): %s", lat, lon, exc)
 
-    # 2. Primary Live Provider: Open-Meteo (free, keyless)
+    # 2. Primary Live Provider: Open-Meteo (plus parallel Nominatim district resolution in GPS mode)
+    gps_place = None
     try:
-        async with httpx.AsyncClient(
-            timeout=max(8.0, settings.weather_timeout_seconds),
-            headers={"User-Agent": "KRISHIVED-ADSS/1.0"},
-        ) as client:
-            resp = await client.get(
-                "https://api.open-meteo.com/v1/forecast",
-                params={
-                    "latitude": round(lat, 5),
-                    "longitude": round(lon, 5),
-                    "current": "temperature_2m,relative_humidity_2m,precipitation,weather_code,cloud_cover,surface_pressure,wind_speed_10m",
-                    "daily": "weather_code,temperature_2m_max,temperature_2m_min,precipitation_sum,precipitation_probability_max",
-                    "forecast_days": 7,
-                    "timezone": "Asia/Kolkata",
-                },
+        if resolved_mode == "gps":
+            payload, (gps_place, geo_dist) = await asyncio.gather(
+                _fetch_open_meteo_payload(lat, lon),
+                _reverse_geocode_gps(lat, lon),
             )
-            resp.raise_for_status()
-            payload = resp.json()
-            curr = payload["current"]
-            daily = payload.get("daily", {})
-            probs = daily.get("precipitation_probability_max", [])
-            sums = daily.get("precipitation_sum", [])
-            window, prob_5d, sum_5d = _compute_rain_window(probs, sums)
-            wmo = WMO_CODES.get(int(curr.get("weather_code", 2)), WMO_CODES[2])
+            if geo_dist is not None:
+                ref_rec = geo_dist
+                dist_km = round(haversine_km(lat, lon, ref_rec["lat"], ref_rec["lon"]), 1)
+        else:
+            payload = await _fetch_open_meteo_payload(lat, lon)
 
-            return {
-                "source": "open-meteo",
-                "is_live": True,
-                "fallback_reason": None,
-                "location_mode": resolved_mode,
-                "location_label": loc_label,
-                "district": ref_rec["district"],
-                "district_mr": ref_rec["district_mr"],
-                "zone": ref_rec.get("zone", "Maharashtra"),
-                "nearest_distance_km": dist_km,
-                "latitude": round(lat, 4),
-                "longitude": round(lon, 4),
-                "temperature": round(float(curr["temperature_2m"]), 1),
-                "humidity": round(float(curr["relative_humidity_2m"]), 1),
-                "current_rain_mm": round(float(curr.get("precipitation", 0.0)), 1),
-                "seasonal_rainfall_mm": seasonal_rain,
-                "wind_speed_kmh": round(float(curr.get("wind_speed_10m", 10.0)), 1),
-                "pressure_hpa": round(float(curr.get("surface_pressure", 1010.0)), 1),
-                "cloud_cover_pct": round(float(curr.get("cloud_cover", 40.0)), 1),
-                "weather_condition": wmo,
-                "rain_expected_window": window,
-                "rain_probability_next_5d": prob_5d,
-                "forecast_rain_mm_5d": sum_5d,
-                "daily_forecast": _build_daily_forecast_list(daily),
-                "fetched_at": datetime.now().isoformat(timespec="seconds"),
+        seasonal_rain = ref_rec["seasonal_rainfall_mm"].get(season, ref_rec["seasonal_rainfall_mm"]["Kharif"])
+        loc_label = (
+            {
+                "en": gps_place or f"GPS ({lat:.3f}°N, {lon:.3f}°E · {ref_rec['district']})",
+                "mr": gps_place or f"GPS ({lat:.3f}°N, {lon:.3f}°E · {ref_rec['district_mr']})",
             }
+            if resolved_mode == "gps"
+            else {"en": ref_rec["district"], "mr": ref_rec["district_mr"]}
+        )
+
+        curr = payload["current"]
+        daily = payload.get("daily", {})
+        probs = daily.get("precipitation_probability_max", [])
+        sums = daily.get("precipitation_sum", [])
+        window, prob_5d, sum_5d = _compute_rain_window(probs, sums)
+        wmo = WMO_CODES.get(int(curr.get("weather_code", 2)), WMO_CODES[2])
+
+        return {
+            "source": "open-meteo",
+            "is_live": True,
+            "fallback_reason": None,
+            "location_mode": resolved_mode,
+            "location_label": loc_label,
+            "district": ref_rec["district"],
+            "district_mr": ref_rec["district_mr"],
+            "zone": ref_rec.get("zone", "Maharashtra"),
+            "nearest_distance_km": dist_km,
+            "latitude": round(lat, 4),
+            "longitude": round(lon, 4),
+            "temperature": round(float(curr["temperature_2m"]), 1),
+            "humidity": round(float(curr["relative_humidity_2m"]), 1),
+            "current_rain_mm": round(float(curr.get("precipitation", 0.0)), 1),
+            "seasonal_rainfall_mm": seasonal_rain,
+            "wind_speed_kmh": round(float(curr.get("wind_speed_10m", 10.0)), 1),
+            "pressure_hpa": round(float(curr.get("surface_pressure", 1010.0)), 1),
+            "cloud_cover_pct": round(float(curr.get("cloud_cover", 40.0)), 1),
+            "weather_condition": wmo,
+            "rain_expected_window": window,
+            "rain_probability_next_5d": prob_5d,
+            "forecast_rain_mm_5d": sum_5d,
+            "daily_forecast": _build_daily_forecast_list(daily),
+            "fetched_at": datetime.now().isoformat(timespec="seconds"),
+        }
     except Exception as exc:
         logger.warning("Open-Meteo fetch failed for (%s, %s): %s", lat, lon, exc)
+        if resolved_mode == "gps":
+            gps_place, geo_dist = await _reverse_geocode_gps(lat, lon)
+            if geo_dist is not None:
+                ref_rec = geo_dist
+                dist_km = round(haversine_km(lat, lon, ref_rec["lat"], ref_rec["lon"]), 1)
         return _build_regional_fallback(
             resolved_mode=resolved_mode,
             ref_rec=ref_rec,
@@ -410,4 +447,5 @@ async def fetch_weather(
             dist_km=dist_km,
             season=season,
             reason=str(exc) or exc.__class__.__name__,
+            gps_place=gps_place,
         )

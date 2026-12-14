@@ -10,112 +10,67 @@
 
 ## 1. Project Title and Overview
 
-**KRISHIVED (AI for Sustainable Agriculture)** is an end-to-end, Explainable AI-based Agricultural Decision Support System (ADSS) built for regional farmers across Maharashtra. Unlike conventional crop recommendation tools that output only a crop name, KRISHIVED unifies real-time meteorological telemetry, soil nutrient diagnostics, machine learning crop ranking, transparent Tree-SHAP explainability, FAO-56 irrigation scheduling, ICAR fertilizer calculations, APMC market price forecasting, risk analysis, government welfare schemes, and agricultural loan guidance inside a single bilingual (**English** and **Marathi / मराठी**) web platform.
+**KRISHIVED (AI for Sustainable Agriculture)** is an end-to-end, Explainable AI-based Agricultural Decision Support System (ADSS) designed for regional farmers across Maharashtra. Rather than stopping at a plain crop name, KRISHIVED unifies live meteorological telemetry, soil nutrient diagnostics, machine learning crop ranking, transparent Tree-SHAP explainability, FAO-56 irrigation planning, ICAR fertilizer calculations, APMC market price forecasting, risk assessment, government welfare schemes, and agricultural loan guidance inside a four-page, bilingual (**English** and **Marathi / मराठी**) web application.
 
 ---
 
-## 2. Main Application Overview
+## 2. Main Application Dashboard
 
-![KRISHIVED Main Dashboard](docs/screenshots/01_dashboard.png)
-*Main KRISHIVED Overview & Weather Dashboard featuring live Open-Meteo telemetry, farm KPIs, quick actions, and bilingual English/Marathi switching.*
+![KRISHIVED Main Dashboard](docs/screenshots/01_main_dashboard.png)
+*Root Crop Recommendation dashboard combining the horizontal top navigation bar, live Open-Meteo location & weather summary, key farm statistics, quick-access links, Top 5 ranked crop insights, and ML model evaluation benchmark.*
 
 ---
 
 ## 3. Problem Statement
 
-Regional farmers frequently face fragmented, disconnected decision-making across the crop life cycle:
-- **Fragmented Information:** Weather forecasts, soil nutrient interpretation, irrigation requirements, mandi rates, government subsidies, and bank loan procedures live on separate portals.
-- **Opaque Recommendations:** Black-box ML models recommend crops without explaining *why* a crop fits a specific farm's soil pH, NPK balance, rainfall, or season.
-- **Input Wastage & Timing Risk:** Applying Urea, DAP, or MOP immediately before rainfall causes nutrient runoff, soil leaching, and financial loss.
-- **Uncertain Market Realization:** Farmers lack localized APMC mandi mapping, historical price trends, and realistic price-range forecasts to plan post-harvest sales.
-- **Language Barriers:** Technical agronomic guidance is rarely accessible in clear regional Marathi terminology.
+Regional farmers frequently face fragmented, disconnected decision-making across the agricultural life cycle:
+- **Fragmented Information:** Weather forecasts, soil nutrient interpretation, water requirements, mandi rates, government subsidies, and bank credit rules reside on separate portals.
+- **Opaque Recommendations:** Conventional ML models return crop names without explaining *why* a crop matches a farm's soil pH, NPK reserve, rainfall, or season.
+- **Input Wastage & Timing Risk:** Applying Urea, DAP, or MOP just before rainfall causes nutrient runoff, soil leaching, and financial loss.
+- **Uncertain Market Realization:** Farmers lack nearby APMC mandi mapping, historical price trends, and realistic future price ranges for post-harvest planning.
+- **Language Barriers:** Technical agronomic advisories are rarely presented in accessible Marathi terminology alongside English.
 
 ---
 
-## 4. Proposed Solution
+## 4. Proposed Solution & Input Data Framework
 
-KRISHIVED integrates five domain data layers and deterministic agronomic/hydrological engines behind a clean SaaS interface:
-1. **Live Location & Weather Telemetry:** Uses browser GPS coordinates or any of Maharashtra's **36 districts** to fetch real-time weather and 7-day forecasts from **Open-Meteo**, with zone-calibrated regional fallback when offline.
-2. **ML + Farm-Context Crop Ranking:** Combines **Random Forest** class probabilities (trained on 2,200 samples across 22 crops) with soil type, season, water availability, and budget constraints to output the **Top 5 ranked crops** and a multi-metric comparison matrix.
-3. **Explainable AI (Tree-SHAP):** Decomposes each Random Forest prediction into exact additive feature contributions alongside human-readable agronomic rationales.
-4. **Full-Season Operational Advisory:** Delivers a 7-module dynamic advisory per crop covering growth timelines, FAO-56 Penman-Monteith water planning, ICAR NPK stoichiometry with rain-window fertilizer alerts, quantile APMC price forecasting, crop advantages, and risks.
-5. **Policy, Credit & Bilingual Accessibility:** Provides dedicated sections for government agricultural schemes and KCC/equipment loan workflows with instant **English ↔ Marathi** switching that preserves all active inputs and advisories.
+KRISHIVED integrates five data layers and deterministic agronomic/hydrological engines across four cohesive pages (**Crop Recommendation**, **Crop Advisory**, **Government Schemes**, and **Agricultural Loans**):
 
----
+![Crop Recommendation Input Studio](docs/screenshots/02_crop_recommendation.png)
+*Farmer Input Studio combining automatic weather telemetry (district/GPS selection, temperature, humidity, seasonal rainfall, wind, pressure, cloud cover, 5-day rain probability) with manual soil and operational details (land area, season, soil type, pH, N/P/K ranges, water availability, irrigation method, and optional budget) plus the 4-model ML benchmark.*
 
-## 5. Key Features
-
-- **Real-Time Weather & GPS Tracking:** Live Open-Meteo current weather + 7-day temperature and rainfall probability outlook for all 36 Maharashtra districts and live browser GPS coordinates.
-- **Top 5 Ranked Crop Recommendations:** Blends ML confidence with farm context and presents an interactive comparison chart and 6-parameter decision matrix.
-- **Explainable AI (Tree-SHAP):** Exact additive tree-path feature attributions for N, P, K, temperature, humidity, pH, and seasonal rainfall.
-- **FAO-56 Water Management:** Computes reference evapotranspiration ($ET_o$), stage-wise crop evapotranspiration ($ET_c = ETo \times K_c$), daily/weekly Liters/acre, interactive Drip/Sprinkler/Flood cost planner, and water conservation practices.
-- **ICAR Fertilizer Intelligence & Smart Weather Alerts:** Computes nutrient gaps into **Urea (46-0-0)**, **DAP (18-46-0)**, and **MOP (0-0-60)** dosages (accounting for DAP's 18% nitrogen contribution), split schedules (Basal, 1st Top Dressing, 2nd Top Dressing), organic alternatives (Vermicompost, FYM, Bio-fertilizers), and rain-window chemical application warnings.
-- **APMC Market Intelligence:** Haversine nearest-mandi mapping, 24-month historical price trend chart, quantile Gradient Boosting future price range (`₹/Q`), and gross revenue estimation (explicitly omitting net profit due to uncontrollable labor, transport, and storage fluctuations).
-- **Government Schemes & Agricultural Loan Guidance:** Distinct portals for PM-KISAN, PMFBY, Soil Health Card, PMKSY, and e-NAM, plus step-by-step KCC short-term and equipment term loan procedures with an interactive 7/12 document checklist.
-- **Seamless Bilingual UI (English & Marathi):** Zero-state-loss language toggle rendered with `Noto Sans Devanagari`.
+1. **Live Location & Weather Telemetry:** Uses browser GPS coordinates or any of Maharashtra's **36 districts** to fetch real-time weather and 7-day forecasts from **Open-Meteo**, with district-calibrated regional climatology fallback when offline.
+2. **ML + Farm-Context Crop Ranking:** Blends **Random Forest** class probabilities with soil type, season, water availability, and budget constraints to output the **Top 5 ranked crops** and a 6-parameter comparison matrix.
+3. **Explainable AI (Tree-SHAP):** Decomposes every Random Forest prediction into exact additive feature contributions paired with bilingual agronomic rationales.
+4. **Full-Season Operational Advisory:** Dynamically generates a 7-module advisory per crop covering growth timelines, FAO-56 Penman-Monteith water planning, ICAR NPK stoichiometry with rain-window fertilizer alerts, quantile APMC price forecasting, crop advantages, and risk limitations.
+5. **Policy, Credit & Bilingual Accessibility:** Provides dedicated sections for government welfare schemes and KCC/equipment loan procedures with instant **English ↔ Marathi** switching.
 
 ---
 
-## 6. Application Screenshots
+## 5. Key Features & Bilingual Accessibility
 
-### Weather & Telemetry Intelligence
-![Weather Dashboard](docs/screenshots/02_weather_dashboard.png)
-*Live Open-Meteo weather telemetry strip, agro-climatic zone metadata, GPS/district controls, and 7-day temperature & rainfall probability outlook chart.*
+- **4-Page Horizontal Navigation:** Clean sticky top bar linking **Crop Recommendation** (`/`), **Crop Advisory** (`/advisory/:cropKey`), **Government Schemes** (`/schemes`), and **Agricultural Loans** (`/loans`) with live location/temperature status.
+- **Live Open-Meteo Weather & GPS Tracking:** Supports all 36 Maharashtra districts plus live browser geolocation (`maximumAge: 0`, high-accuracy with network fallback), administrative district resolution, explicit permission/error feedback, and 5-day rain probability alerts directly inside the input studio.
+- **Top 5 Ranked Crop Recommendations & Comparison Matrix:** Multi-metric comparison across suitability %, gross revenue range, water requirement, crop duration, fertilizer cost, and risk level.
+- **Explainable AI (Tree-SHAP):** Additive tree-path feature attributions for N, P, K, temperature, humidity, pH, and seasonal rainfall.
+- **FAO-56 Water Management & ICAR Fertilizer Intelligence:** Penman-Monteith $ET_o$ / $ET_c$ schedules, Drip/Sprinkler/Flood cost comparison, Urea/DAP/MOP dosages, organic options, and rain-window Smart Weather Alerts.
+- **APMC Market Intelligence:** Nearest APMC mandi via Haversine distance, 24-month historical price trends, quantile Gradient Boosting price range (`₹/Q`), and gross revenue range (explicitly omitting net profit).
+- **Government Schemes & Agricultural Loan Guidance:** Filterable welfare schemes and step-by-step short-term KCC vs. long-term equipment loan procedures with an interactive 7/12 document checklist.
+- **Native Bilingual Interface (English & Marathi):** Instant language toggle rendered with `Noto Sans Devanagari` that preserves all form inputs, weather telemetry, and active advisories.
 
-### Crop Recommendation Input Studio
-![Crop Recommendation Inputs](docs/screenshots/03_crop_recommendation_inputs.png)
-*Farm, Soil & Weather Input Studio capturing automatic meteorological telemetry alongside soil type, pH range, NPK levels, irrigation method, acreage, season, and optional budget.*
-
-### Crop Recommendation Results
-![Crop Recommendation Results](docs/screenshots/04_crop_recommendation_results.png)
-*Top 5 ranked crop cards displaying suitability percentage, crop cycle duration, estimated gross revenue range, and XAI rationale summary.*
-
-### Explainable AI (Tree-SHAP Attribution)
-![Explainable AI Section](docs/screenshots/05_explainable_ai_shap.png)
-*Suitability Analysis module pairing structured agronomic reasoning with a Tree-SHAP feature attribution bar chart (`Base Prior → Model Score`).*
-
-### Water Management (FAO-56 Guidelines)
-![Water Management](docs/screenshots/06_water_management.png)
-*FAO-56 Penman-Monteith seasonal/daily/weekly water metrics, growth-stage demand chart, and interactive Drip/Sprinkler/Flood irrigation planner.*
-
-### Fertilizer Intelligence & Smart Weather Alert
-![Fertilizer Intelligence](docs/screenshots/07_fertilizer_intelligence.png)
-*ICAR soil deficit stoichiometry for Urea, DAP, and MOP with itemized farm costs, three-stage split schedule, organic alternatives, and rain-window alert.*
-
-### Market Intelligence & Historical Price Trends
-![Market Intelligence](docs/screenshots/08_market_intelligence.png)
-*Nearest APMC mandi lookup via Haversine distance, 24-month price trend area chart, quantile ML price range forecast, and gross revenue estimate with net-profit omission note.*
-
-### Risk Analysis & Limitations
-![Risk Analysis](docs/screenshots/09_risk_analysis.png)
-*Structured risk assessment covering pest/disease susceptibility, waterlogging sensitivity, market price volatility, and extreme weather hazards.*
-
-### Government Schemes & Subsidies
-![Government Schemes](docs/screenshots/10_government_schemes.png)
-*Filterable catalog of agricultural welfare programs (PM-KISAN, PMFBY, Soil Health Card, PMKSY, e-NAM) with eligibility, benefits, document tags, and official portal links.*
-
-### Agricultural Loan Procedure & KCC Checklist
-![Agricultural Loans](docs/screenshots/11_agricultural_loans.png)
-*Step-by-step banking guide comparing short-term KCC crop loans and long-term equipment finance, paired with an interactive 7/12 document checklist and KCC 7% → 4% interest subvention terms.*
-
-### Bilingual Marathi Interface (मराठी)
-![Marathi Interface](docs/screenshots/12_marathi_interface.png)
-*Real-time Marathi (मराठी) localization rendered in Noto Sans Devanagari without resetting active location, form inputs, or crop state.*
-
-### Mobile Responsive Layout
-![Mobile Responsive View](docs/screenshots/13_mobile_responsive.png)
-*Responsive mobile layout (`390×844`) with drawer navigation, stacked telemetry cards, and zero horizontal overflow.*
+![Multilingual Experience in Marathi](docs/screenshots/08_multilingual_experience.png)
+*Complete Marathi (मराठी) interface across both the Crop Recommendation dashboard (left) and Individual Crop Advisory view (right), controlled via the persistent top-right language switch.*
 
 ---
 
-## 7. System Architecture
+## 6. System Architecture
 
 ```
 +-------------------------------------------------------------------------+
-|                    React + Vite Bilingual Frontend                      |
-|   AppShell (Sidebar + Topbar + EN/MR Toggle) | AppContext (Session)     |
-|   Pages: Dashboard | Recommend | Crop Advisory (7 Modules) | Schemes |  |
-|          Loans                                                          |
+|               React 19 + Vite Bilingual Frontend (4 Pages)              |
+|   Top Horizontal Navbar (EN/MR Toggle) | AppContext (Session State)     |
+|   Routes: / (Crop Recommendation) | /advisory/:cropKey | /schemes |     |
+|           /loans                                                        |
 +------------------------------------+------------------------------------+
                                      | REST / JSON (/api/* via Vite Proxy)
                                      v
@@ -137,7 +92,7 @@ KRISHIVED integrates five domain data layers and deterministic agronomic/hydrolo
 
 ---
 
-## 8. Technology Stack
+## 7. Technology Stack
 
 | Layer | Technologies |
 | :--- | :--- |
@@ -149,7 +104,7 @@ KRISHIVED integrates five domain data layers and deterministic agronomic/hydrolo
 
 ---
 
-## 9. Project Folder Structure
+## 8. Project Folder Structure
 
 ```text
 krishived/
@@ -186,16 +141,16 @@ krishived/
 │   └── tests/
 │       └── test_krishived.py                  # Automated ML, engine, i18n & API tests
 ├── docs/
-│   └── screenshots/                           # Live application screenshots
+│   └── screenshots/                           # 8 composed 16:9 application screenshots
 ├── frontend/
 │   ├── index.html
 │   ├── package.json
 │   ├── vite.config.js
 │   └── src/
-│       ├── components/                        # AppShell, WeatherOverviewPanel, FarmerInputPanel, etc.
+│       ├── components/                        # AppShell, CropIllustration, FarmerInputPanel, InfoTooltip, QuickComparisonChart, Toast, TopCropCards
 │       ├── context/                           # AppContext (persistent state & weather sync)
 │       ├── i18n/                              # en.json, mr.json & translation helpers
-│       ├── pages/                             # DashboardPage, RecommendPage, CropAdvisoryPage, SchemesPage, LoansPage
+│       ├── pages/                             # DashboardPage, CropAdvisoryPage, SchemesPage, LoansPage
 │       ├── App.jsx
 │       ├── index.css
 │       └── main.jsx
@@ -204,9 +159,9 @@ krishived/
 
 ---
 
-## 10. Datasets and Data Preparation
+## 9. Datasets and Data Preparation
 
-KRISHIVED implements a 5-layer data architecture defined in `backend/app/data/`:
+KRISHIVED implements a 5-layer data architecture inside `backend/app/data/`:
 
 | Layer | Dataset | Primary Function | Scope |
 | :--- | :--- | :--- | :--- |
@@ -218,9 +173,9 @@ KRISHIVED implements a 5-layer data architecture defined in `backend/app/data/`:
 
 ---
 
-## 11. Machine Learning Models
+## 10. Machine Learning & Explainable AI Implementation
 
-### Crop Classification (`train_crop_model.py`)
+### Crop Classification & Multi-Criteria Ranking (`train_crop_model.py`, `recommender.py`)
 Four supervised classifiers were trained on an 80/20 stratified split and evaluated with 5-fold cross-validation across the 2,200-sample, 22-crop dataset:
 
 | Model | Test Accuracy | 5-Fold CV Accuracy |
@@ -230,46 +185,62 @@ Four supervised classifiers were trained on an 80/20 stratified split and evalua
 | Logistic Regression | 86.36% | 85.73% |
 | Decision Tree | 80.68% | 79.64% |
 
-At inference time, `recommender.py` blends `RandomForestClassifier.predict_proba()` with a multi-criteria farm context score (season match, soil type match, water availability vs. crop water demand, agronomic band alignment, and optional budget fit) to produce the Top 5 ranked recommendations.
+At inference time, `recommender.py` blends `RandomForestClassifier.predict_proba()` with a farm-context score (season match, soil type match, water availability, agronomic band alignment, and optional budget fit) to rank the Top 5 crops.
 
-### APMC Price Range Forecasting (`train_price_model.py`)
-Three `GradientBoostingRegressor` models trained with `loss="quantile"` (`alpha = 0.15, 0.50, 0.85`) on temporal lag features (`lag_1`, `lag_3`, `lag_12`, `roll_3`) and cyclic monthly Fourier terms (`month_sin`, `month_cos`) predict lower, median, and upper price bounds (`2.56%` test MAPE across 2,112 evaluated temporal records).
-
----
-
-## 12. Explainable AI Implementation
-
-`backend/app/ml/xai_explainer.py` implements exact **tree-path feature contribution decomposition** (Saabas / Tree-SHAP style attribution) directly over every `DecisionTreeClassifier` inside the trained `RandomForestClassifier`. For any farm input vector $x$ and target crop class $c$, the root prior plus the sum of all 7 feature attributions equals the exact predicted Random Forest probability:
+### Tree-SHAP Feature Attribution (`xai_explainer.py`)
+`backend/app/ml/xai_explainer.py` computes exact **tree-path feature contribution decomposition** across every decision tree inside the `RandomForestClassifier`, satisfying:
 
 $$\text{Base Prior}_c + \sum_{i=1}^{7} \phi_i(x, c) = P_{\text{RF}}(y = c \mid x)$$
 
-Each feature contribution is paired with bilingual (English and Marathi) agronomic explanations across four pillars: **Soil Chemistry & Texture**, **Climatic Temperature Fit**, **Water & Hydrology Fit**, and **Season & Key AI Driver**.
+![AI-Powered Crop Analysis and Explainable AI](docs/screenshots/03_ai_crop_analysis.png)
+*AI-Powered Crop Analysis showing Top 5 ranked crop cards, the multi-metric comparison chart & table (left), and the Tree-SHAP feature attribution breakdown alongside 4 agronomic rationale cards (right).*
+
+### APMC Price Range Forecasting (`train_price_model.py`)
+Three `GradientBoostingRegressor` models trained with `loss="quantile"` (`alpha = 0.15, 0.50, 0.85`) on temporal lag features (`lag_1`, `lag_3`, `lag_12`, `roll_3`) and cyclic monthly Fourier terms (`month_sin`, `month_cos`) predict calibrated price bounds (`2.56%` test MAPE across 2,112 evaluated temporal records).
 
 ---
 
-## 13. Weather API Integration
+## 11. Weather API & GPS Integration
 
 `backend/app/engines/weather.py` and `backend/app/routers/weather.py` strictly separate **GPS mode** from **District selection mode**:
-- **District Mode (`mode=district`):** Resolves the selected district against all **36 districts** in `maharashtra_districts.json` (including aliases such as `Aurangabad → Chhatrapati Sambhajinagar`, `Ahmednagar → Ahilyanagar`, `Osmanabad → Dharashiv`) and queries Open-Meteo using that district's exact latitude and longitude.
-- **GPS Mode (`mode=gps`):** Uses `navigator.geolocation.getCurrentPosition` on the frontend, sends raw `(lat, lon)` to `/api/weather/current?mode=gps`, queries Open-Meteo for those exact coordinates, computes the nearest Maharashtra district via Haversine distance, and performs reverse geocoding with Nominatim. Permission denials, timeouts, and device unavailability surface explicit user notifications instead of silently falling back to Pune.
-- **Resilient Offline Fallback:** If Open-Meteo is unreachable, the engine returns `is_live: false`, logs the failure reason, and synthesizes district-specific climatology and a 7-day curve using each district's regional climate offsets and seasonal rainfall profile.
+- **District Mode (`mode=district`):** Resolves the selected district against all **36 districts** in `maharashtra_districts.json` (including aliases `Aurangabad → Chhatrapati Sambhajinagar`, `Ahmednagar → Ahilyanagar`, `Osmanabad → Dharashiv`) and queries Open-Meteo using that district's exact coordinates.
+- **GPS Mode (`mode=gps`):** Captures fresh browser geolocation (`maximumAge: 0`, `enableHighAccuracy: true` with network-assisted fallback), queries Open-Meteo and OpenStreetMap Nominatim concurrently for those exact `(lat, lon)` coordinates, matches administrative `state_district` / `county` / `city` boundaries to resolve the true district before falling back to nearest-HQ Haversine distance, and surfaces explicit user notifications on permission denial or sensor errors instead of silently defaulting to Pune.
+- **Resilient Regional Fallback:** If Open-Meteo is unreachable, the engine marks `is_live: false` and computes district-specific climatology and 7-day forecast payloads from each district's climate offsets and seasonal rainfall profile.
+
+![Weather Intelligence Across District and GPS Modes](docs/screenshots/05_weather_intelligence.png)
+*Weather Intelligence inside the Farmer & Weather Input Studio comparing live Open-Meteo telemetry for Nagpur (`21.146°N, 79.088°E`, left) and browser GPS coordinates locked at Amravati (`20.932°N, 77.752°E`, right), displaying temperature, humidity, seasonal rainfall, wind speed, pressure, cloud cover, 5-day rain probability, and telemetry source status.*
 
 ---
 
-## 14. Agricultural Intelligence Modules
+## 12. Agricultural Intelligence Modules
 
-Each crop clicked from the Top 5 cards opens `/advisory/:cropKey` with 7 ordered modules:
-1. **Crop Timeline:** 6-stage lifecycle (`Land Preparation → Sowing → Germination → Vegetative Growth → Flowering → Harvest`) with day ranges and field tips.
-2. **Suitability Analysis (XAI):** Suitability score, 4 bilingual rationale cards, and horizontal Tree-SHAP attribution chart.
-3. **Water Management:** FAO-56 $ET_o$, seasonal mm, daily and weekly Liters/acre, 7-day rain window, growth-stage demand chart, interactive Drip/Sprinkler/Flood irrigation planner with electricity and labor cost breakdown, and rainwater harvesting/conservation practices.
-4. **Fertilizer Intelligence:** Nutrient gap calculation, stoichiometric Urea/DAP/MOP dosages (kg/acre and farm totals), cost estimates, Basal / 1st Top Dressing / 2nd Top Dressing schedule, Vermicompost/FYM/Bio-fertilizer alternatives, and the rain-window **Smart Weather Alert**.
-5. **Market Intelligence:** Nearest APMC mandi (Haversine distance), current modal rate, 24-month historical price chart, best selling months, demand trend, quantile AI price range, gross revenue range, and explicit Net Profit omission note.
-6. **Crop Advantages:** Soil chemistry fit, climatic resilience, water efficiency, and market alignment.
-7. **Risks & Limitations:** Pest & disease susceptibility, waterlogging sensitivity, market price volatility, and extreme weather hazards.
+Selecting any crop from the Top 5 cards opens `/advisory/:cropKey` with 7 ordered modules alongside dedicated Welfare Schemes and Loan Guidance pages:
+
+### 12.1 Crop Timeline, Water Management & Fertilizer Intelligence
+- **Crop Timeline:** 6 operational milestones (`Land Preparation → Sowing → Germination → Vegetative Growth → Flowering → Harvest`) with day ranges and field tips.
+- **Water Management (FAO-56):** Penman-Monteith $ET_o$, stage-wise $ET_c = ET_o \times K_c$, seasonal mm, daily/weekly Liters/acre, interactive Drip/Sprinkler/Flood planner with electricity & labor costs, and water conservation tips.
+- **Fertilizer Intelligence (ICAR):** Stoichiometric **Urea (46-0-0)**, **DAP (18-46-0)**, and **MOP (0-0-60)** dosages (accounting for DAP's 18% nitrogen contribution), 3-stage split schedules (**Basal Dose**, **First Top Dressing**, **Second Top Dressing**), organic alternatives (**Vermicompost**, **FYM**, **Bio-fertilizers**), and rain-window **Smart Weather Alerts**.
+
+![Crop Timeline, Water Management and Fertilizer Intelligence](docs/screenshots/04_agricultural_advisory.png)
+*Unified Crop Advisory view combining the 6-stage Crop Timeline (top-left), FAO-56 Water Management & Interactive Irrigation Planner (bottom-left), and ICAR Fertilizer Intelligence with split schedules & Smart Weather Alert (right).*
+
+### 12.2 Market Intelligence & APMC Price Forecasting
+Maps the nearest regional APMC mandi via Haversine distance, displays current modal rates, 24-month historical min/modal/max price curves, peak selling months, quantile ML future price ranges (`₹/Q`), and estimated gross revenue range—while intentionally omitting Net Profit with an explicit note on uncontrollable labor, transport, and storage fluctuations.
+
+![Market Intelligence and Revenue Comparison](docs/screenshots/06_market_intelligence.png)
+*Market Intelligence module (left) displaying Pune APMC distance, current rate, 24-month historical price area chart, quantile ML price forecast, gross revenue range, and net-profit omission note alongside the Top 5 comparison matrix (right).*
+
+### 12.3 Risk Analysis, Government Schemes & Agricultural Loans
+- **Crop Advantages & Risks:** Evaluates soil chemistry fit, climatic resilience, water efficiency, and market alignment alongside pest/disease susceptibility, waterlogging sensitivity, price volatility, and extreme weather hazards.
+- **Government Schemes (`/schemes`):** Filterable catalog for **PM-KISAN**, **PMFBY**, **Soil Health Card (SHC)**, **PMKSY**, and **e-NAM** with eligibility criteria, benefits, documents, and official portal links.
+- **Agricultural Loans (`/loans`):** Distinct banking workflow comparing **Short-Term Crop Loans (KCC)** vs. **Long-Term Equipment & Term Loans**, an interactive **7/12 Extract & Bank Checklist**, and KCC interest subvention terms (`7%` base rate − `3%` prompt repayment incentive = `4%` effective rate up to `₹3,00,000`).
+
+![Risk Analysis, Government Schemes and Agricultural Loans](docs/screenshots/07_risk_and_financial_advisory.png)
+*Risk & Financial Advisory combining Crop Risks & Advantages (left), Government Schemes & Subsidies (top-right), and Agricultural Loan Procedures with KCC steps (bottom-right).*
 
 ---
 
-## 15. Installation and Setup Instructions
+## 13. Installation and Setup Instructions
 
 ### Prerequisites
 - **Python 3.10+** (tested on Python 3.14.5)
@@ -289,7 +260,7 @@ cd frontend
 npm install
 ```
 
-*(Optional)* Regenerate datasets and retrain ML artifacts from scratch:
+*(Optional)* Regenerate datasets and retrain ML models:
 ```powershell
 cd backend
 ..\.venv\Scripts\python.exe -m app.ml.dataset_builder
@@ -299,7 +270,7 @@ cd backend
 
 ---
 
-## 16. Backend Execution
+## 14. Backend Execution
 
 ```powershell
 cd backend
@@ -310,26 +281,26 @@ Interactive Swagger documentation is available at `http://127.0.0.1:8000/docs`.
 
 ---
 
-## 17. Frontend Execution
+## 15. Frontend Execution
 
 ```powershell
 cd frontend
-npm run dev
+npm.cmd run dev
 ```
 
-Open `http://127.0.0.1:5173`. Vite proxies all `/api/*` requests directly to `http://127.0.0.1:8000`.
+Open `http://127.0.0.1:5173`. Vite proxies all `/api/*` requests to `http://127.0.0.1:8000`.
 
-For a production bundle:
+For a production build:
 ```powershell
 cd frontend
-npm run build
+npm.cmd run build
 ```
 
 ---
 
-## 18. Environment Variables and API Configuration
+## 16. Environment Variables and API Configuration
 
-KRISHIVED runs out of the box with keyless **Open-Meteo** weather telemetry and local APMC datasets. To optionally enable OpenWeatherMap or live data.gov.in AGMARKNET rates, create `backend/.env`:
+KRISHIVED works out of the box with keyless **Open-Meteo** weather telemetry and local APMC datasets. To optionally configure OpenWeatherMap or data.gov.in AGMARKNET live feeds, create `backend/.env`:
 
 ```env
 KRISHIVED_WEATHER_PROVIDER=open-meteo
@@ -340,7 +311,7 @@ KRISHIVED_WEATHER_TIMEOUT_SECONDS=6.0
 
 ---
 
-## 19. API Endpoints
+## 17. API Endpoints
 
 | Method | Endpoint | Description |
 | :--- | :--- | :--- |
@@ -355,13 +326,13 @@ KRISHIVED_WEATHER_TIMEOUT_SECONDS=6.0
 
 ---
 
-## 20. Testing
+## 18. Testing
 
-Run the automated backend unit and integration test suite (`pytest`):
+Run the automated backend unit and integration suite:
 
 ```powershell
 cd backend
-..\.venv\Scripts\pytest.exe -v tests/test_krishived.py
+..\.venv\Scripts\python.exe -m pytest -v tests/test_krishived.py
 ```
 
 Verified test coverage includes:
@@ -374,34 +345,19 @@ Verified test coverage includes:
 
 ---
 
-## 21. Future Scope
+## 19. Future Scope
 
-- IoT soil moisture and pH sensor ingestion for automated field telemetry updates
-- Image-based leaf pest and disease detection integrated into the Crop Advisory risk module
+- IoT soil moisture and pH sensor integration for automated field telemetry updates
+- Image-based leaf pest and disease detection within the Crop Advisory risk module
 - Satellite NDVI crop health monitoring and automated sowing-calendar SMS/WhatsApp reminders
-- Live e-NAM / AGMARKNET daily arrivals synchronization across all Maharashtra APMCs
+- Live e-NAM / AGMARKNET daily arrival synchronization across Maharashtra APMCs
 - Voice-assisted Marathi interface for low-literacy field accessibility
 
 ---
 
-## 22. Team Members
-
-**Group No. SY_C16** — Department of Computer Engineering (Data Science), BRACT's Vishwakarma Institute of Technology, Pune
-
-| Member | Roll No. / G.R. No. |
-| :--- | :--- |
-| **Shrinivas Ramesh Pawar** | `1251040006` |
-| **Sanskar Somnath Bardapure** | `1251040066` |
-| **Swapnil S. Sharnarthi** | `1251040043` |
-| **Rakshit Satish Zalte** | `1251040080` |
-
-**Internal Guide:** Prof. Mandar Diwakar
-
----
-
-## 23. Acknowledgements
+## 20. Acknowledgements
 
 - **Open-Meteo** for free, keyless meteorological and 7-day forecast APIs
 - **Indian Council of Agricultural Research (ICAR)** and **FAO Irrigation & Drainage Paper 56** for crop nutrient and evapotranspiration standards
 - **Ministry of Agriculture & Farmers Welfare / NABARD / MahaDBT** public documentation for PM-KISAN, PMFBY, Soil Health Card, PMKSY, and KCC interest subvention references
-- **Department of Computer Engineering (Data Science), VIT Pune** for academic guidance and project support
+- **Department of Computer Engineering (Data Science), BRACT's Vishwakarma Institute of Technology, Pune** for academic guidance and support

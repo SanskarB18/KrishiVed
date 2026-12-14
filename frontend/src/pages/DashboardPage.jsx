@@ -4,15 +4,14 @@ import {
   Banknote,
   BookOpenCheck,
   CloudRain,
+  Cpu,
   IndianRupee,
   Landmark,
   MapPin,
-  Sparkles,
   Sprout,
 } from "lucide-react";
 import { useApp } from "../context/AppContext";
 import { pickLang } from "../i18n";
-import WeatherOverviewPanel from "../components/WeatherOverviewPanel";
 import FarmerInputPanel from "../components/FarmerInputPanel";
 import TopCropCards from "../components/TopCropCards";
 import QuickComparisonChart from "../components/QuickComparisonChart";
@@ -24,11 +23,12 @@ function fmtInr(n) {
 export default function DashboardPage() {
   const { language, t, farmerInput, weatherMeta, locationMode, recommendation, activeCropKey, errorMsg } = useApp();
   const topCrop = recommendation?.top_crops?.[0];
+  const comparison = recommendation?.model_info?.model_comparison;
   const locationDisplay = pickLang(weatherMeta.locationLabel, language) || farmerInput.district;
 
   return (
     <div className="main-container">
-      {/* Executive Welcome Banner */}
+      {/* Executive Header */}
       <section className="page-header-card">
         <div>
           <h1>{t("dashboard.welcomeTitle")}</h1>
@@ -36,13 +36,17 @@ export default function DashboardPage() {
         </div>
 
         <div className="quick-actions-bar">
-          <Link to="/recommend" className="btn btn-secondary">
-            <Sparkles size={16} aria-hidden="true" />
-            <span>{t("dashboard.quickActionRecommend")}</span>
-          </Link>
-          <Link to={`/advisory/${topCrop?.crop_key || activeCropKey || "soybean"}`} className="btn btn-outline">
+          <Link to={`/advisory/${topCrop?.crop_key || activeCropKey || "soybean"}`} className="btn btn-secondary">
             <BookOpenCheck size={16} aria-hidden="true" />
             <span>{t("dashboard.quickActionAdvisory")}</span>
+          </Link>
+          <Link to="/schemes" className="btn btn-outline">
+            <Landmark size={15} aria-hidden="true" />
+            <span>{t("dashboard.quickActionSchemes")}</span>
+          </Link>
+          <Link to="/loans" className="btn btn-outline">
+            <Banknote size={15} aria-hidden="true" />
+            <span>{t("dashboard.quickActionLoans")}</span>
           </Link>
         </div>
       </section>
@@ -53,7 +57,7 @@ export default function DashboardPage() {
         </div>
       )}
 
-      {/* 4 KPI Summary Cards */}
+      {/* Compact 4 KPI Summary Strip */}
       <section className="kpi-grid" aria-label="Key Agricultural Metrics">
         <div className="kpi-card">
           <div className="kpi-top">
@@ -103,22 +107,7 @@ export default function DashboardPage() {
         </div>
       </section>
 
-      {/* Quick Access Policy Links */}
-      <div className="quick-actions-bar">
-        <Link to="/schemes" className="btn btn-outline" style={{ fontSize: "0.84rem" }}>
-          <Landmark size={15} aria-hidden="true" />
-          <span>{t("dashboard.quickActionSchemes")}</span>
-        </Link>
-        <Link to="/loans" className="btn btn-outline" style={{ fontSize: "0.84rem" }}>
-          <Banknote size={15} aria-hidden="true" />
-          <span>{t("dashboard.quickActionLoans")}</span>
-        </Link>
-      </div>
-
-      {/* Live Weather Intelligence & 7-Day Forecast */}
-      <WeatherOverviewPanel />
-
-      {/* Farm & Weather Input Studio */}
+      {/* Farm, Soil & Weather Input Studio Directly Shown */}
       <FarmerInputPanel />
 
       {/* Top 5 Ranked Crops */}
@@ -126,6 +115,37 @@ export default function DashboardPage() {
 
       {/* Comparison Chart & Matrix */}
       <QuickComparisonChart />
+
+      {/* ML Benchmark Strip */}
+      {comparison && (
+        <section className="card" aria-label={t("dashboard.benchmarkTitle")}>
+          <div className="section-heading">
+            <h2>
+              <Cpu size={19} color="#1f6a46" aria-hidden="true" />
+              <span>{t("dashboard.benchmarkTitle")}</span>
+            </h2>
+          </div>
+          <div className="kpi-grid tabular-nums">
+            {Object.entries(comparison).map(([modelName, scores]) => (
+              <div
+                key={modelName}
+                className="metric-box"
+                style={
+                  modelName === "Random Forest"
+                    ? { background: "var(--forest-50)", borderColor: "#86efac" }
+                    : undefined
+                }
+              >
+                <div className="metric-label">{modelName}</div>
+                <div className="metric-value">{scores.test_accuracy}%</div>
+                <div style={{ fontSize: "0.78rem", color: "var(--slate-600)" }}>
+                  5-Fold CV: {scores.cv_5fold_accuracy}%
+                </div>
+              </div>
+            ))}
+          </div>
+        </section>
+      )}
     </div>
   );
 }
