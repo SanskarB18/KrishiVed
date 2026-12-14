@@ -31,7 +31,7 @@ const DEFAULT_FARMER_INPUT = {
   budget_inr: 35000,
 };
 
-const STORAGE_KEY = "krishived_session_v3";
+const STORAGE_KEY = "krishived_session_v4";
 
 function loadInitialState() {
   try {
@@ -49,27 +49,33 @@ export function AppProvider({ children }) {
   const saved = loadInitialState();
 
   const [language, setLanguage] = useState(saved?.language || "en");
-  const [locationMode, setLocationMode] = useState(saved?.locationMode || "district");
-  const [gpsStatus, setGpsStatus] = useState("idle");
-  const [farmerInput, setFarmerInput] = useState(saved?.farmerInput || DEFAULT_FARMER_INPUT);
-  const [weatherMeta, setWeatherMeta] = useState(
-    saved?.weatherMeta || {
-      source: "open-meteo",
-      isLive: false,
-      fallbackReason: null,
-      locationMode: "district",
-      locationLabel: { en: "Pune", mr: "पुणे" },
-      districtMr: "पुणे",
-      zone: "Western Maharashtra",
-      nearestDistanceKm: 0,
-      conditionBilingual: { en: "Partly Cloudy", mr: "अंशतः ढगाळ" },
-      rainWindowBilingual: {
-        en: "No significant rain expected in the next 7 days",
-        mr: "पुढील ७ दिवसांत लक्षणीय पावसाची शक्यता नाही",
-      },
-      fetchedAt: null,
-    }
+  const [locationMode, setLocationMode] = useState(
+    saved?.locationMode === "district" ? "district" : "district"
   );
+  const [gpsStatus, setGpsStatus] = useState("idle");
+  const [farmerInput, setFarmerInput] = useState(
+    saved?.locationMode === "district" && saved?.farmerInput
+      ? saved.farmerInput
+      : { ...DEFAULT_FARMER_INPUT, ...(saved?.farmerPrefs || {}) }
+  );
+  const [weatherMeta, setWeatherMeta] = useState({
+    source: "open-meteo",
+    isLive: false,
+    fallbackReason: null,
+    locationMode: "district",
+    locationLabel: { en: "Pune", mr: "पुणे" },
+    districtMr: "पुणे",
+    zone: "Western Maharashtra",
+    nearestDistanceKm: 0,
+    gpsAccuracyM: null,
+    gpsCoarseWarning: false,
+    conditionBilingual: { en: "Partly Cloudy", mr: "अंशतः ढगाळ" },
+    rainWindowBilingual: {
+      en: "No significant rain expected in the next 7 days",
+      mr: "पुढील ७ दिवसांत लक्षणीय पावसाची शक्यता नाही",
+    },
+    fetchedAt: null,
+  });
   const [districts, setDistricts] = useState([]);
   const [recommendation, setRecommendation] = useState(saved?.recommendation || null);
   const [activeCropKey, setActiveCropKey] = useState(saved?.activeCropKey || "soybean");
@@ -106,12 +112,22 @@ export function AppProvider({ children }) {
         STORAGE_KEY,
         JSON.stringify({
           language,
-          locationMode,
-          farmerInput,
-          weatherMeta,
-          recommendation,
+          locationMode: locationMode === "district" ? "district" : "district",
+          farmerInput: locationMode === "district" ? farmerInput : undefined,
+          farmerPrefs: {
+            land_area_acres: farmerInput.land_area_acres,
+            soil_type: farmerInput.soil_type,
+            ph: farmerInput.ph,
+            nitrogen: farmerInput.nitrogen,
+            phosphorus: farmerInput.phosphorus,
+            potassium: farmerInput.potassium,
+            water_availability: farmerInput.water_availability,
+            water_source: farmerInput.water_source,
+            irrigation_method: farmerInput.irrigation_method,
+            season: farmerInput.season,
+            budget_inr: farmerInput.budget_inr,
+          },
           activeCropKey,
-          advisoryData,
           irrigationOverride,
           loanChecklist,
         })
@@ -123,10 +139,7 @@ export function AppProvider({ children }) {
     language,
     locationMode,
     farmerInput,
-    weatherMeta,
-    recommendation,
     activeCropKey,
-    advisoryData,
     irrigationOverride,
     loanChecklist,
   ]);
@@ -194,7 +207,17 @@ export function AppProvider({ children }) {
   }, []);
 
   const syncWeather = useCallback(
-    async ({ district, lat, lon, season, mode, soilOverride, autoRecommend = true, notify = false } = {}) => {
+    async ({
+      district,
+      lat,
+      lon,
+      season,
+      mode,
+      soilOverride,
+      gpsAccuracyM = null,
+      autoRecommend = true,
+      notify = false,
+    } = {}) => {
       const seqId = ++weatherSeqRef.current;
       setLoadingWeather(true);
       setErrorMsg(null);
@@ -269,6 +292,8 @@ export function AppProvider({ children }) {
           districtMr: w.district_mr,
           zone: w.zone || "Maharashtra",
           nearestDistanceKm: w.nearest_distance_km ?? 0,
+          gpsAccuracyM: targetMode === "gps" ? gpsAccuracyM : null,
+          gpsCoarseWarning: Boolean(targetMode === "gps" && gpsAccuracyM != null && gpsAccuracyM > 15000),
           conditionBilingual: w.weather_condition,
           rainWindowBilingual: w.rain_expected_window,
           fetchedAt: w.fetched_at,
@@ -276,10 +301,11 @@ export function AppProvider({ children }) {
 
         if (notify) {
           const tr = getTranslator(language);
+          const isCoarse = targetMode === "gps" && gpsAccuracyM != null && gpsAccuracyM > 15000;
           showToast(
-            w.is_live ? "success" : "warning",
+            isCoarse ? "warning" : w.is_live ? "success" : "warning",
             targetMode === "gps"
-              ? `${tr("weather.gpsActiveMsg")} (${w.district})`
+              ? `${isCoarse ? tr("weather.gpsCoarseWarning") : tr("weather.gpsActiveMsg")} (${w.district})`
               : `${tr("weather.districtSyncedMsg")} (${language === "mr" ? w.district_mr : w.district})`
           );
         }
@@ -319,6 +345,7 @@ export function AppProvider({ children }) {
         mode: "gps",
         lat: pos.coords.latitude,
         lon: pos.coords.longitude,
+        gpsAccuracyM: typeof pos.coords.accuracy === "number" ? Math.round(pos.coords.accuracy) : null,
         season: farmerRef.current.season,
         autoRecommend: true,
         notify: true,
@@ -326,6 +353,7 @@ export function AppProvider({ children }) {
     };
 
     const handleFailure = (err) => {
+      setLocationMode("district");
       if (err?.code === 1) {
         setGpsStatus("denied");
         showToast("error", tr("weather.gpsDenied"));
@@ -338,7 +366,7 @@ export function AppProvider({ children }) {
       }
     };
 
-    // Try high accuracy first; on desktop/Windows without GPS hardware, retry automatically with network-assisted location
+    // Try high accuracy first; on desktop/Windows without GPS hardware, retry cleanly with network-assisted location
     navigator.geolocation.getCurrentPosition(
       onSuccess,
       (err) => {
@@ -348,11 +376,11 @@ export function AppProvider({ children }) {
         }
         navigator.geolocation.getCurrentPosition(onSuccess, handleFailure, {
           enableHighAccuracy: false,
-          timeout: 12000,
+          timeout: 10000,
           maximumAge: 0,
         });
       },
-      { enableHighAccuracy: true, timeout: 7000, maximumAge: 0 }
+      { enableHighAccuracy: true, timeout: 6000, maximumAge: 0 }
     );
   }, [language, showToast, syncWeather]);
 

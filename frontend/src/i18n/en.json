@@ -34,6 +34,7 @@
     "gpsUnavailable": "GPS signal unavailable on this device. Please select your district from the list.",
     "gpsTimeout": "GPS request timed out. Please retry or select your district manually.",
     "gpsActiveMsg": "Live GPS location locked and weather synchronized.",
+    "gpsCoarseWarning": "Browser returned an approximate network/ISP hub location rather than true hardware GPS. If the district does not match your field location, please select your district from the dropdown below.",
     "districtSyncedMsg": "Weather synchronized for selected district."
   },
   "input": {

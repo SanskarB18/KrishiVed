@@ -44,10 +44,15 @@
         "नोंदणीकृत मोबाईल क्रमांक"
       ]
     },
-    "portal_url": "https://pmkisan.gov.in/",
+    "portal_url": "https://pmkisan.gov.in/homenew.aspx",
     "portal_label": {
       "en": "Apply / Check Status on pmkisan.gov.in",
       "mr": "pmkisan.gov.in वर अर्ज करा / स्थिती तपासा"
+    },
+    "secondary_portal_url": "https://www.myscheme.gov.in/schemes/pm-kisan",
+    "secondary_portal_label": {
+      "en": "Official myScheme Portal",
+      "mr": "अधिकृत myScheme पोर्टल"
     }
   },
   {
@@ -246,7 +251,7 @@
         "बाजार समिती प्रवेश पावती (गेट पास)"
       ]
     },
-    "portal_url": "https://www.enam.gov.in/",
+    "portal_url": "https://enam.gov.in/web/",
     "portal_label": {
       "en": "Explore Mandis on enam.gov.in",
       "mr": "enam.gov.in वर बाजारभाव पहा"

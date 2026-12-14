@@ -69,15 +69,28 @@ export default function SchemesPage() {
                   </span>
                   <h3>{pickLang(s.name, language)}</h3>
                 </div>
-                <a
-                  href={s.portal_url}
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  className="btn btn-primary"
-                >
-                  <span>{pickLang(s.portal_label, language)}</span>
-                  <ExternalLink size={15} aria-hidden="true" />
-                </a>
+                <div style={{ display: "flex", flexWrap: "wrap", gap: "0.5rem" }}>
+                  <a
+                    href={s.portal_url}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="btn btn-primary"
+                  >
+                    <span>{pickLang(s.portal_label, language)}</span>
+                    <ExternalLink size={15} aria-hidden="true" />
+                  </a>
+                  {s.secondary_portal_url && (
+                    <a
+                      href={s.secondary_portal_url}
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      className="btn btn-outline"
+                    >
+                      <span>{pickLang(s.secondary_portal_label, language)}</span>
+                      <ExternalLink size={15} aria-hidden="true" />
+                    </a>
+                  )}
+                </div>
               </div>
 
               <p style={{ margin: "0 0 1rem", color: "var(--slate-700)", fontSize: "0.93rem" }}>

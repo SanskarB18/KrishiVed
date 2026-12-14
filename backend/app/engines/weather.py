@@ -70,7 +70,10 @@ def find_district_by_name(district_name: str) -> Optional[dict]:
     if not district_name:
         return None
     cleaned = district_name.strip().lower()
-    for suffix in (" district", " taluka", " division", " city"):
+    for prefix in ("dist. ", "dist ", "district ", "zilla ", "जिल्हा "):
+        if cleaned.startswith(prefix):
+            cleaned = cleaned[len(prefix) :].strip()
+    for suffix in (" district", " taluka", " division", " city", " तहसील", " जिल्हा"):
         if cleaned.endswith(suffix):
             cleaned = cleaned[: -len(suffix)].strip()
 
@@ -125,7 +128,8 @@ async def _reverse_geocode_gps(lat: float, lon: float) -> tuple[Optional[str], O
     """
     try:
         async with httpx.AsyncClient(
-            timeout=4.0,
+            timeout=6.0,
+            http2=False,
             headers={"User-Agent": "KRISHIVED-ADSS/1.0 (agricultural-dss)"},
         ) as client:
             resp = await client.get(
@@ -137,7 +141,7 @@ async def _reverse_geocode_gps(lat: float, lon: float) -> tuple[Optional[str], O
             addr = resp.json().get("address", {})
 
             matched_dist = None
-            for field in ("state_district", "county", "city", "town"):
+            for field in ("state_district", "county", "district", "city", "town"):
                 cand = addr.get(field)
                 if cand:
                     matched_dist = find_district_by_name(str(cand))

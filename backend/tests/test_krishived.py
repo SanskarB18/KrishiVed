@@ -132,7 +132,11 @@ def test_api_endpoints_end_to_end():
 
     res_schemes = client.get("/api/schemes")
     assert res_schemes.status_code == 200
-    assert len(res_schemes.json()["schemes"]) >= 4
+    schemes_list = res_schemes.json()["schemes"]
+    assert len(schemes_list) >= 4
+    pm_kisan = next(s for s in schemes_list if s["id"] == "pm-kisan")
+    assert pm_kisan["portal_url"].startswith("https://pmkisan.gov.in/")
+    assert pm_kisan.get("secondary_portal_url")
 
     res_loans = client.get("/api/loans")
     assert res_loans.status_code == 200
@@ -190,6 +194,21 @@ def test_maharashtra_districts_gps_and_distinct_weather():
     assert gw["location_mode"] == "gps"
     assert gw["district"] == "Amravati"
     assert math.isclose(gw["latitude"], 20.932, abs_tol=0.01)
+
+    # Verify Hingoli District mode, Kalamnuri/Hingoli GPS coordinates, and prefix/suffix normalization
+    hingoli = client.get("/api/weather/current?district=Hingoli&season=Kharif&mode=district")
+    assert hingoli.status_code == 200
+    assert hingoli.json()["district"] == "Hingoli"
+
+    hingoli_gps = client.get("/api/weather/current?lat=19.6797&lon=77.3347&season=Kharif&mode=gps")
+    assert hingoli_gps.status_code == 200
+    assert hingoli_gps.json()["location_mode"] == "gps"
+    assert hingoli_gps.json()["district"] == "Hingoli"
+
+    from app.engines.weather import find_district_by_name
+
+    assert find_district_by_name("Dist. Hingoli")["district"] == "Hingoli"
+    assert find_district_by_name("Hingoli district")["district"] == "Hingoli"
 
     # Verify alias resolution and invalid district rejection
     alias = client.get("/api/weather/current?district=Aurangabad&mode=district")

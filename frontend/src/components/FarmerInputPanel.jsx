@@ -167,11 +167,27 @@ export default function FarmerInputPanel() {
             <Compass size={13} aria-hidden="true" />
             <span>
               {locationMode === "gps" ? t("weather.gpsMode") : t("weather.districtMode")}: {locationDisplay} (
-              {Number(farmerInput.latitude).toFixed(3)}°N, {Number(farmerInput.longitude).toFixed(3)}°E)
+              {Number(farmerInput.latitude).toFixed(3)}°N, {Number(farmerInput.longitude).toFixed(3)}°E
+              {locationMode === "gps" && weatherMeta.gpsAccuracyM != null
+                ? ` · ±${
+                    weatherMeta.gpsAccuracyM >= 1000
+                      ? `${(weatherMeta.gpsAccuracyM / 1000).toFixed(1)} km`
+                      : `${weatherMeta.gpsAccuracyM} m`
+                  }`
+                : ""}
+              )
             </span>
           </span>
         </div>
       </div>
+
+      {/* Coarse IP/Network Location Warning */}
+      {locationMode === "gps" && weatherMeta.gpsCoarseWarning && (
+        <div className="smart-alert warning" role="alert" style={{ marginBlockEnd: "1rem" }}>
+          <MapPin size={18} style={{ flexShrink: 0, marginTop: 2 }} aria-hidden="true" />
+          <span>{t("weather.gpsCoarseWarning")}</span>
+        </div>
+      )}
 
       {/* GPS Permission/Error Feedback Banner */}
       {(gpsStatus === "denied" || gpsStatus === "unavailable" || gpsStatus === "timeout") && (

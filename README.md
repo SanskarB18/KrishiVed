@@ -193,7 +193,7 @@ At inference time, `recommender.py` blends `RandomForestClassifier.predict_proba
 $$\text{Base Prior}_c + \sum_{i=1}^{7} \phi_i(x, c) = P_{\text{RF}}(y = c \mid x)$$
 
 ![AI-Powered Crop Analysis and Explainable AI](docs/screenshots/03_ai_crop_analysis.png)
-*AI-Powered Crop Analysis showing Top 5 ranked crop cards, the multi-metric comparison chart & table (left), and the Tree-SHAP feature attribution breakdown alongside 4 agronomic rationale cards (right).*
+*AI-Powered Crop Analysis showing Module 2 Tree-SHAP feature attributions paired with structured agronomic rationales (left) alongside the Top 5 normalized multi-metric comparison chart and matrix (right).*
 
 ### APMC Price Range Forecasting (`train_price_model.py`)
 Three `GradientBoostingRegressor` models trained with `loss="quantile"` (`alpha = 0.15, 0.50, 0.85`) on temporal lag features (`lag_1`, `lag_3`, `lag_12`, `roll_3`) and cyclic monthly Fourier terms (`month_sin`, `month_cos`) predict calibrated price bounds (`2.56%` test MAPE across 2,112 evaluated temporal records).
@@ -204,11 +204,11 @@ Three `GradientBoostingRegressor` models trained with `loss="quantile"` (`alpha 
 
 `backend/app/engines/weather.py` and `backend/app/routers/weather.py` strictly separate **GPS mode** from **District selection mode**:
 - **District Mode (`mode=district`):** Resolves the selected district against all **36 districts** in `maharashtra_districts.json` (including aliases `Aurangabad → Chhatrapati Sambhajinagar`, `Ahmednagar → Ahilyanagar`, `Osmanabad → Dharashiv`) and queries Open-Meteo using that district's exact coordinates.
-- **GPS Mode (`mode=gps`):** Captures fresh browser geolocation (`maximumAge: 0`, `enableHighAccuracy: true` with network-assisted fallback), queries Open-Meteo and OpenStreetMap Nominatim concurrently for those exact `(lat, lon)` coordinates, matches administrative `state_district` / `county` / `city` boundaries to resolve the true district before falling back to nearest-HQ Haversine distance, and surfaces explicit user notifications on permission denial or sensor errors instead of silently defaulting to Pune.
+- **GPS Mode (`mode=gps`):** Captures fresh browser geolocation (`maximumAge: 0`, `enableHighAccuracy: true` with network-assisted fallback), tracks coordinate accuracy (`±m / km` with explicit warnings when desktop ISP IP triangulation exceeds `15 km`), queries Open-Meteo and OpenStreetMap Nominatim concurrently for `(lat, lon)`, matches administrative `state_district` / `county` / `city` boundaries before falling back to nearest-HQ Haversine distance, and surfaces explicit user notifications on permission denial or sensor errors.
 - **Resilient Regional Fallback:** If Open-Meteo is unreachable, the engine marks `is_live: false` and computes district-specific climatology and 7-day forecast payloads from each district's climate offsets and seasonal rainfall profile.
 
 ![Weather Intelligence Across District and GPS Modes](docs/screenshots/05_weather_intelligence.png)
-*Weather Intelligence inside the Farmer & Weather Input Studio comparing live Open-Meteo telemetry for Nagpur (`21.146°N, 79.088°E`, left) and browser GPS coordinates locked at Amravati (`20.932°N, 77.752°E`, right), displaying temperature, humidity, seasonal rainfall, wind speed, pressure, cloud cover, 5-day rain probability, and telemetry source status.*
+*Weather Intelligence comparing live Open-Meteo telemetry for Hingoli district selection (`19.717°N, 77.149°E`, left) and browser GPS coordinates at Basmath (`19.329°N, 77.160°E · ±18 m`, right), resolving accurately to Hingoli district via administrative boundary matching.*
 
 ---
 
@@ -222,13 +222,13 @@ Selecting any crop from the Top 5 cards opens `/advisory/:cropKey` with 7 ordere
 - **Fertilizer Intelligence (ICAR):** Stoichiometric **Urea (46-0-0)**, **DAP (18-46-0)**, and **MOP (0-0-60)** dosages (accounting for DAP's 18% nitrogen contribution), 3-stage split schedules (**Basal Dose**, **First Top Dressing**, **Second Top Dressing**), organic alternatives (**Vermicompost**, **FYM**, **Bio-fertilizers**), and rain-window **Smart Weather Alerts**.
 
 ![Crop Timeline, Water Management and Fertilizer Intelligence](docs/screenshots/04_agricultural_advisory.png)
-*Unified Crop Advisory view combining the 6-stage Crop Timeline (top-left), FAO-56 Water Management & Interactive Irrigation Planner (bottom-left), and ICAR Fertilizer Intelligence with split schedules & Smart Weather Alert (right).*
+*Editorial showcase featuring ICAR Fertilizer Intelligence with stoichiometric Urea/DAP/MOP dosages, split schedules & Smart Weather Alerts (left) alongside the 6-stage Crop Timeline and FAO-56 Penman-Monteith Water Management planner (right).*
 
 ### 12.2 Market Intelligence & APMC Price Forecasting
 Maps the nearest regional APMC mandi via Haversine distance, displays current modal rates, 24-month historical min/modal/max price curves, peak selling months, quantile ML future price ranges (`₹/Q`), and estimated gross revenue range—while intentionally omitting Net Profit with an explicit note on uncontrollable labor, transport, and storage fluctuations.
 
 ![Market Intelligence and Revenue Comparison](docs/screenshots/06_market_intelligence.png)
-*Market Intelligence module (left) displaying Pune APMC distance, current rate, 24-month historical price area chart, quantile ML price forecast, gross revenue range, and net-profit omission note alongside the Top 5 comparison matrix (right).*
+*Market Intelligence module (left) displaying Nanded APMC proximity (`66.9 km` from Hingoli), current modal rate, 24-month historical price area chart, quantile ML price forecast, gross revenue range, and net-profit omission note paired with methodology highlights (right).*
 
 ### 12.3 Risk Analysis, Government Schemes & Agricultural Loans
 - **Crop Advantages & Risks:** Evaluates soil chemistry fit, climatic resilience, water efficiency, and market alignment alongside pest/disease susceptibility, waterlogging sensitivity, price volatility, and extreme weather hazards.
