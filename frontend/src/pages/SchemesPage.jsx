@@ -18,20 +18,19 @@ export default function SchemesPage() {
   }, []);
 
   const categories = ["ALL", ...Array.from(new Set(schemes.map((s) => s.category.en)))];
-  const filtered =
-    selectedCat === "ALL" ? schemes : schemes.filter((s) => s.category.en === selectedCat);
+  const filtered = selectedCat === "ALL" ? schemes : schemes.filter((s) => s.category.en === selectedCat);
 
   return (
     <div className="main-container">
-      <div className="hero-banner">
+      <section className="page-header-card">
         <div>
-          <h2>
-            <Landmark size={24} style={{ verticalAlign: "text-bottom", marginInlineEnd: "0.45rem" }} aria-hidden="true" />
+          <h1>
+            <Landmark size={22} style={{ verticalAlign: "text-bottom", marginInlineEnd: "0.45rem" }} aria-hidden="true" />
             <span>{t("schemes.title")}</span>
-          </h2>
+          </h1>
           <p>{t("schemes.subtitle")}</p>
         </div>
-      </div>
+      </section>
 
       <div style={{ display: "flex", flexWrap: "wrap", gap: "0.5rem" }}>
         {categories.map((cat) => {
@@ -41,8 +40,8 @@ export default function SchemesPage() {
             <button
               key={cat}
               type="button"
-              className={`btn ${selectedCat === cat ? "btn-navy" : "btn-secondary"}`}
-              style={{ minBlockSize: "40px" }}
+              className={`btn ${selectedCat === cat ? "btn-primary" : "btn-outline"}`}
+              style={{ minBlockSize: "38px" }}
               onClick={() => setSelectedCat(cat)}
             >
               {label}
@@ -52,7 +51,13 @@ export default function SchemesPage() {
       </div>
 
       {loading ? (
-        <div className="card">{t("common.loading")}</div>
+        <div className="card" style={{ display: "grid", gap: "0.7rem" }}>
+          <div className="skeleton-line" style={{ width: "35%", height: 22 }} />
+          <div className="skeleton-line" style={{ width: "85%" }} />
+          <div className="skeleton-line" style={{ width: "70%" }} />
+        </div>
+      ) : filtered.length === 0 ? (
+        <div className="card">{t("schemes.emptyState")}</div>
       ) : (
         <div style={{ display: "grid", gap: "1.15rem" }}>
           {filtered.map((s) => (
@@ -71,20 +76,29 @@ export default function SchemesPage() {
                   className="btn btn-primary"
                 >
                   <span>{pickLang(s.portal_label, language)}</span>
-                  <ExternalLink size={16} aria-hidden="true" />
+                  <ExternalLink size={15} aria-hidden="true" />
                 </a>
               </div>
 
-              <p style={{ margin: "0 0 1rem", color: "#1f2937" }}>
+              <p style={{ margin: "0 0 1rem", color: "var(--slate-700)", fontSize: "0.93rem" }}>
                 {pickLang(s.description, language)}
               </p>
 
               <div className="input-grid-two">
                 <div className="metric-box">
-                  <div style={{ fontWeight: 800, color: "#14365d", marginBlockEnd: "0.45rem" }}>
+                  <div style={{ fontWeight: 700, color: "var(--slate-900)", marginBlockEnd: "0.45rem" }}>
                     {t("schemes.eligibility")}
                   </div>
-                  <ul style={{ margin: 0, paddingInlineStart: "1.15rem", fontSize: "0.88rem", display: "grid", gap: "0.35rem" }}>
+                  <ul
+                    style={{
+                      margin: 0,
+                      paddingInlineStart: "1.15rem",
+                      fontSize: "0.87rem",
+                      display: "grid",
+                      gap: "0.35rem",
+                      color: "var(--slate-700)",
+                    }}
+                  >
                     {pickLang(s.eligibility, language).map((item, i) => (
                       <li key={i}>{item}</li>
                     ))}
@@ -92,17 +106,17 @@ export default function SchemesPage() {
                 </div>
 
                 <div style={{ display: "grid", gap: "0.8rem" }}>
-                  <div className="metric-box" style={{ background: "#f0fdf4", borderColor: "#bbf7d0" }}>
-                    <div style={{ fontWeight: 800, color: "#15803d", marginBlockEnd: "0.3rem" }}>
+                  <div className="metric-box" style={{ background: "var(--forest-50)", borderColor: "#bbf7d0" }}>
+                    <div style={{ fontWeight: 700, color: "var(--forest-800)", marginBlockEnd: "0.3rem" }}>
                       {t("schemes.benefits")}
                     </div>
-                    <div style={{ fontSize: "0.9rem", color: "#14532d" }}>
+                    <div style={{ fontSize: "0.89rem", color: "var(--forest-900)" }}>
                       {pickLang(s.benefits, language)}
                     </div>
                   </div>
 
                   <div className="metric-box">
-                    <div style={{ fontWeight: 800, color: "#14365d", marginBlockEnd: "0.35rem" }}>
+                    <div style={{ fontWeight: 700, color: "var(--slate-900)", marginBlockEnd: "0.35rem" }}>
                       <FileCheck2 size={15} style={{ verticalAlign: "text-bottom" }} aria-hidden="true" />{" "}
                       {t("schemes.documents")}
                     </div>

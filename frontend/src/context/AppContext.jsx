@@ -1,23 +1,23 @@
-import React, { createContext, useCallback, useContext, useEffect, useState } from "react";
+import React, { createContext, useCallback, useContext, useEffect, useRef, useState } from "react";
 import { getTranslator } from "../i18n";
 
 const AppContext = createContext(null);
 
 const DEFAULT_FARMER_INPUT = {
   district: "Pune",
-  latitude: 18.4946,
-  longitude: 73.8698,
-  temperature: 27.5,
-  humidity: 72.0,
-  rainfall_mm: 580.0,
-  current_rain_mm: 4.5,
-  wind_speed_kmh: 11.5,
+  latitude: 18.5204,
+  longitude: 73.8567,
+  temperature: 27.6,
+  humidity: 74.0,
+  rainfall_mm: 720.0,
+  current_rain_mm: 0.0,
+  wind_speed_kmh: 11.2,
   pressure_hpa: 1009.0,
-  cloud_cover_pct: 48.0,
+  cloud_cover_pct: 40.0,
   weather_condition: "Partly Cloudy",
-  rain_expected_window: "3–5 days",
-  rain_probability_next_5d: 68.0,
-  forecast_rain_mm_5d: 28.0,
+  rain_expected_window: "No significant rain expected in the next 7 days",
+  rain_probability_next_5d: 20.0,
+  forecast_rain_mm_5d: 0.0,
   land_area_acres: 2.0,
   soil_type: "Medium Black",
   ph: 6.8,
@@ -31,7 +31,7 @@ const DEFAULT_FARMER_INPUT = {
   budget_inr: 35000,
 };
 
-const STORAGE_KEY = "krishived_session_v1";
+const STORAGE_KEY = "krishived_session_v2";
 
 function loadInitialState() {
   try {
@@ -49,13 +49,25 @@ export function AppProvider({ children }) {
   const saved = loadInitialState();
 
   const [language, setLanguage] = useState(saved?.language || "en");
+  const [locationMode, setLocationMode] = useState(saved?.locationMode || "district");
+  const [gpsStatus, setGpsStatus] = useState("idle");
   const [farmerInput, setFarmerInput] = useState(saved?.farmerInput || DEFAULT_FARMER_INPUT);
   const [weatherMeta, setWeatherMeta] = useState(
     saved?.weatherMeta || {
       source: "regional-climatology-fallback",
-      conditionBilingual: { en: "Partly Cloudy", mr: "अंशतः ढगाळ" },
-      rainWindowBilingual: { en: "3–5 days", mr: "३–५ दिवसांत" },
+      isLive: false,
+      fallbackReason: null,
+      locationMode: "district",
+      locationLabel: { en: "Pune", mr: "पुणे" },
       districtMr: "पुणे",
+      zone: "Western Maharashtra",
+      nearestDistanceKm: 0,
+      conditionBilingual: { en: "Partly Cloudy", mr: "अंशतः ढगाळ" },
+      rainWindowBilingual: {
+        en: "No significant rain expected in the next 7 days",
+        mr: "पुढील ७ दिवसांत लक्षणीय पावसाची शक्यता नाही",
+      },
+      dailyForecast: [],
       fetchedAt: null,
     }
   );
@@ -68,7 +80,22 @@ export function AppProvider({ children }) {
   const [loadingWeather, setLoadingWeather] = useState(false);
   const [loadingAdvisory, setLoadingAdvisory] = useState(false);
   const [errorMsg, setErrorMsg] = useState(null);
+  const [toast, setToast] = useState(null);
   const [loanChecklist, setLoanChecklist] = useState(saved?.loanChecklist || {});
+
+  const weatherSeqRef = useRef(0);
+  const farmerRef = useRef(farmerInput);
+  farmerRef.current = farmerInput;
+
+  const showToast = useCallback((type, text) => {
+    const id = Date.now();
+    setToast({ id, type, text });
+    window.setTimeout(() => {
+      setToast((curr) => (curr && curr.id === id ? null : curr));
+    }, 4800);
+  }, []);
+
+  const dismissToast = useCallback(() => setToast(null), []);
 
   useEffect(() => {
     document.documentElement.lang = language === "mr" ? "mr" : "en";
@@ -80,6 +107,7 @@ export function AppProvider({ children }) {
         STORAGE_KEY,
         JSON.stringify({
           language,
+          locationMode,
           farmerInput,
           weatherMeta,
           recommendation,
@@ -92,7 +120,17 @@ export function AppProvider({ children }) {
     } catch {
       // ignore quota errors
     }
-  }, [language, farmerInput, weatherMeta, recommendation, activeCropKey, advisoryData, irrigationOverride, loanChecklist]);
+  }, [
+    language,
+    locationMode,
+    farmerInput,
+    weatherMeta,
+    recommendation,
+    activeCropKey,
+    advisoryData,
+    irrigationOverride,
+    loanChecklist,
+  ]);
 
   const toggleLanguage = useCallback((nextLang) => {
     setLanguage((prev) => (nextLang ? nextLang : prev === "en" ? "mr" : "en"));
@@ -102,6 +140,38 @@ export function AppProvider({ children }) {
     setFarmerInput((prev) => ({ ...prev, [field]: value }));
   }, []);
 
+  const runRecommendation = useCallback(async (overrideInput, notify = false) => {
+    setLoadingRec(true);
+    setErrorMsg(null);
+    const payload = overrideInput || farmerRef.current;
+    try {
+      const res = await fetch("/api/recommend", {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify(payload),
+      });
+      if (!res.ok) throw new Error("Recommendation request failed");
+      const data = await res.json();
+      setRecommendation(data);
+      if (data.top_crops?.length) {
+        setActiveCropKey((prev) =>
+          data.top_crops.some((c) => c.crop_key === prev) ? prev : data.top_crops[0].crop_key
+        );
+      }
+      if (notify) {
+        const tr = getTranslator(language);
+        showToast("success", tr("input.recSuccessToast"));
+      }
+      return data;
+    } catch (err) {
+      setErrorMsg(err.message);
+      showToast("error", err.message);
+      return null;
+    } finally {
+      setLoadingRec(false);
+    }
+  }, [language, showToast]);
+
   const fetchDistricts = useCallback(async () => {
     try {
       const res = await fetch("/api/weather/districts");
@@ -110,32 +180,51 @@ export function AppProvider({ children }) {
         setDistricts(data.districts || []);
       }
     } catch {
-      // ignore if backend not ready yet
+      // ignore on cold startup
     }
   }, []);
 
   const syncWeather = useCallback(
-    async ({ district, lat, lon, season } = {}) => {
+    async ({ district, lat, lon, season, mode, soilOverride, autoRecommend = true, notify = false } = {}) => {
+      const seqId = ++weatherSeqRef.current;
       setLoadingWeather(true);
       setErrorMsg(null);
+
+      const currentInput = farmerRef.current;
+      const targetMode = mode || (lat != null && lon != null && !district ? "gps" : "district");
+      const targetSeason = season || currentInput.season;
+
       try {
         const params = new URLSearchParams();
-        if (district) params.set("district", district);
-        if (lat != null && lon != null) {
+        params.set("mode", targetMode);
+        params.set("season", targetSeason);
+
+        if (targetMode === "gps") {
           params.set("lat", String(lat));
           params.set("lon", String(lon));
+        } else {
+          params.set("district", district || currentInput.district);
         }
-        params.set("season", season || farmerInput.season);
 
         const res = await fetch(`/api/weather/current?${params.toString()}`);
-        if (!res.ok) throw new Error("Weather fetch failed");
+        if (!res.ok) {
+          const errPayload = await res.json().catch(() => ({}));
+          throw new Error(errPayload.detail || "Weather fetch failed");
+        }
         const w = await res.json();
 
-        setFarmerInput((prev) => ({
-          ...prev,
+        // Discard stale responses if a newer weather request was initiated
+        if (seqId !== weatherSeqRef.current) return null;
+
+        setLocationMode(w.location_mode || targetMode);
+
+        const nextInput = {
+          ...farmerRef.current,
           district: w.district,
           latitude: w.latitude,
           longitude: w.longitude,
+          soil_type: soilOverride || farmerRef.current.soil_type,
+          season: targetSeason,
           temperature: w.temperature,
           humidity: w.humidity,
           rainfall_mm: w.seasonal_rainfall_mm,
@@ -147,61 +236,102 @@ export function AppProvider({ children }) {
           rain_expected_window: w.rain_expected_window?.en || "3–5 days",
           rain_probability_next_5d: w.rain_probability_next_5d,
           forecast_rain_mm_5d: w.forecast_rain_mm_5d,
-        }));
+        };
+
+        setFarmerInput(nextInput);
         setWeatherMeta({
           source: w.source,
+          isLive: Boolean(w.is_live),
+          fallbackReason: w.fallback_reason || null,
+          locationMode: w.location_mode || targetMode,
+          locationLabel: w.location_label || { en: w.district, mr: w.district_mr },
+          districtMr: w.district_mr,
+          zone: w.zone || "Maharashtra",
+          nearestDistanceKm: w.nearest_distance_km ?? 0,
           conditionBilingual: w.weather_condition,
           rainWindowBilingual: w.rain_expected_window,
-          districtMr: w.district_mr,
+          dailyForecast: w.daily_forecast || [],
           fetchedAt: w.fetched_at,
         });
-      } catch (err) {
-        setErrorMsg(err.message);
-      } finally {
-        setLoadingWeather(false);
-      }
-    },
-    [farmerInput.season]
-  );
 
-  const runRecommendation = useCallback(
-    async (overrideInput) => {
-      setLoadingRec(true);
-      setErrorMsg(null);
-      const payload = overrideInput || farmerInput;
-      try {
-        const res = await fetch("/api/recommend", {
-          method: "POST",
-          headers: { "Content-Type": "application/json" },
-          body: JSON.stringify(payload),
-        });
-        if (!res.ok) throw new Error("Recommendation failed");
-        const data = await res.json();
-        setRecommendation(data);
-        if (data.top_crops?.length) {
-          setActiveCropKey(data.top_crops[0].crop_key);
+        if (notify) {
+          const tr = getTranslator(language);
+          showToast(
+            w.is_live ? "success" : "warning",
+            targetMode === "gps"
+              ? tr("weather.gpsActiveMsg")
+              : `${tr("weather.districtSyncedMsg")} (${language === "mr" ? w.district_mr : w.district})`
+          );
         }
-        return data;
+
+        if (autoRecommend) {
+          await runRecommendation(nextInput, false);
+        }
+        return w;
       } catch (err) {
-        setErrorMsg(err.message);
+        if (seqId === weatherSeqRef.current) {
+          setErrorMsg(err.message);
+          showToast("error", err.message);
+        }
         return null;
       } finally {
-        setLoadingRec(false);
+        if (seqId === weatherSeqRef.current) {
+          setLoadingWeather(false);
+        }
       }
     },
-    [farmerInput]
+    [language, runRecommendation, showToast]
   );
+
+  const detectGpsLocation = useCallback(() => {
+    const tr = getTranslator(language);
+    if (!navigator.geolocation) {
+      setGpsStatus("unavailable");
+      showToast("error", tr("weather.gpsUnavailable"));
+      return;
+    }
+
+    setGpsStatus("locating");
+    navigator.geolocation.getCurrentPosition(
+      async (pos) => {
+        setGpsStatus("active");
+        await syncWeather({
+          mode: "gps",
+          lat: pos.coords.latitude,
+          lon: pos.coords.longitude,
+          season: farmerRef.current.season,
+          autoRecommend: true,
+          notify: true,
+        });
+      },
+      (err) => {
+        if (err?.code === 1) {
+          setGpsStatus("denied");
+          showToast("error", tr("weather.gpsDenied"));
+        } else if (err?.code === 3) {
+          setGpsStatus("timeout");
+          showToast("error", tr("weather.gpsTimeout"));
+        } else {
+          setGpsStatus("unavailable");
+          showToast("error", tr("weather.gpsUnavailable"));
+        }
+      },
+      { enableHighAccuracy: true, timeout: 10000, maximumAge: 60000 }
+    );
+  }, [language, showToast, syncWeather]);
 
   const fetchAdvisory = useCallback(
     async (cropKey, irrMethodOverride = null) => {
       setLoadingAdvisory(true);
       setErrorMsg(null);
       try {
-        const q = irrMethodOverride ? `?irrigation_method_override=${encodeURIComponent(irrMethodOverride)}` : "";
+        const q = irrMethodOverride
+          ? `?irrigation_method_override=${encodeURIComponent(irrMethodOverride)}`
+          : "";
         const res = await fetch(`/api/advisory/${encodeURIComponent(cropKey)}${q}`, {
           method: "POST",
           headers: { "Content-Type": "application/json" },
-          body: JSON.stringify(farmerInput),
+          body: JSON.stringify(farmerRef.current),
         });
         if (!res.ok) throw new Error("Advisory load failed");
         const data = await res.json();
@@ -215,14 +345,21 @@ export function AppProvider({ children }) {
         setLoadingAdvisory(false);
       }
     },
-    [farmerInput]
+    []
   );
 
   useEffect(() => {
     fetchDistricts();
-    if (!recommendation) {
-      runRecommendation(DEFAULT_FARMER_INPUT);
-    }
+    // Sync live weather on startup so initial state is never stuck on static values
+    syncWeather({
+      mode: locationMode,
+      district: locationMode === "district" ? farmerInput.district : undefined,
+      lat: locationMode === "gps" ? farmerInput.latitude : undefined,
+      lon: locationMode === "gps" ? farmerInput.longitude : undefined,
+      season: farmerInput.season,
+      autoRecommend: true,
+      notify: false,
+    });
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, []);
 
@@ -234,6 +371,10 @@ export function AppProvider({ children }) {
         language,
         toggleLanguage,
         t,
+        locationMode,
+        setLocationMode,
+        gpsStatus,
+        setGpsStatus,
         farmerInput,
         setFarmerInput,
         updateFarmerField,
@@ -248,7 +389,11 @@ export function AppProvider({ children }) {
         loadingWeather,
         loadingAdvisory,
         errorMsg,
+        toast,
+        showToast,
+        dismissToast,
         syncWeather,
+        detectGpsLocation,
         runRecommendation,
         fetchAdvisory,
         loanChecklist,

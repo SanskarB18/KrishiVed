@@ -1,4 +1,4 @@
-import React from "react";
+import React, { useState } from "react";
 import { CloudSun, MapPin, Navigation, RefreshCw, Sparkles } from "lucide-react";
 import { useApp } from "../context/AppContext";
 import { pickLang } from "../i18n";
@@ -48,6 +48,8 @@ export default function FarmerInputPanel() {
   const {
     language,
     t,
+    locationMode,
+    gpsStatus,
     farmerInput,
     updateFarmerField,
     weatherMeta,
@@ -55,48 +57,46 @@ export default function FarmerInputPanel() {
     loadingRec,
     loadingWeather,
     syncWeather,
+    detectGpsLocation,
     runRecommendation,
   } = useApp();
 
+  const [validationErr, setValidationErr] = useState(null);
+
   const handleDistrictChange = async (e) => {
     const dist = e.target.value;
-    updateFarmerField("district", dist);
     const match = districts.find((d) => d.district === dist);
-    if (match?.default_soil) {
-      updateFarmerField("soil_type", match.default_soil);
-    }
-    await syncWeather({ district: dist, season: farmerInput.season });
+    await syncWeather({
+      mode: "district",
+      district: dist,
+      season: farmerInput.season,
+      soilOverride: match?.default_soil,
+      autoRecommend: true,
+      notify: true,
+    });
   };
 
   const handleSeasonChange = async (e) => {
     const nextSeason = e.target.value;
-    updateFarmerField("season", nextSeason);
-    await syncWeather({ district: farmerInput.district, season: nextSeason });
-  };
-
-  const handleGpsDetect = () => {
-    if (!navigator.geolocation) {
-      syncWeather({ district: farmerInput.district, season: farmerInput.season });
-      return;
-    }
-    navigator.geolocation.getCurrentPosition(
-      (pos) => {
-        syncWeather({
-          lat: pos.coords.latitude,
-          lon: pos.coords.longitude,
-          season: farmerInput.season,
-        });
-      },
-      () => {
-        syncWeather({ district: farmerInput.district, season: farmerInput.season });
-      },
-      { timeout: 6000 }
-    );
+    await syncWeather({
+      mode: locationMode,
+      district: locationMode === "district" ? farmerInput.district : undefined,
+      lat: locationMode === "gps" ? farmerInput.latitude : undefined,
+      lon: locationMode === "gps" ? farmerInput.longitude : undefined,
+      season: nextSeason,
+      autoRecommend: true,
+      notify: false,
+    });
   };
 
   const handleSubmit = async (e) => {
     e.preventDefault();
-    await runRecommendation();
+    if (!farmerInput.land_area_acres || farmerInput.land_area_acres < 0.25 || farmerInput.land_area_acres > 500) {
+      setValidationErr(t("input.validationError"));
+      return;
+    }
+    setValidationErr(null);
+    await runRecommendation(farmerInput, true);
   };
 
   const soilTypes = Object.keys(t("input.soilTypes"));
@@ -106,21 +106,30 @@ export default function FarmerInputPanel() {
   const seasons = Object.keys(t("input.seasons"));
 
   return (
-    <section className="card" aria-labelledby="input-panel-heading">
+    <section className="card" id="farm-input-studio" aria-labelledby="input-panel-heading">
       <div className="section-heading">
         <div>
           <h2 id="input-panel-heading">
-            <CloudSun size={22} color="#15803d" aria-hidden="true" />
+            <CloudSun size={20} color="#1f6a46" aria-hidden="true" />
             <span>{t("input.sectionTitle")}</span>
           </h2>
           <p className="section-subtitle">{t("input.sectionSubtitle")}</p>
         </div>
-        <span className="pill-badge">
-          {t("input.sourceLabel")}: <strong>{weatherMeta.source}</strong>
+        <span className={`status-chip ${weatherMeta.isLive ? "live" : "fallback"}`}>
+          <span className={weatherMeta.isLive ? "live-dot" : "fallback-dot"} aria-hidden="true" />
+          <span>
+            {t("input.sourceLabel")}: <strong>{weatherMeta.source}</strong>
+          </span>
         </span>
       </div>
 
-      <form onSubmit={handleSubmit}>
+      {validationErr && (
+        <div className="smart-alert error" role="alert" style={{ marginBlockEnd: "1rem" }}>
+          <span>{validationErr}</span>
+        </div>
+      )}
+
+      <form onSubmit={handleSubmit} noValidate>
         <div className="input-grid-two">
           {/* Automatic / Weather API Inputs */}
           <fieldset className="fieldset-panel">
@@ -130,19 +139,29 @@ export default function FarmerInputPanel() {
               <button
                 type="button"
                 className="btn btn-secondary"
-                onClick={handleGpsDetect}
-                disabled={loadingWeather}
+                onClick={detectGpsLocation}
+                disabled={loadingWeather || gpsStatus === "locating"}
               >
-                <Navigation size={16} aria-hidden="true" />
-                <span>{t("input.detectGps")}</span>
+                <Navigation size={15} aria-hidden="true" />
+                <span>{gpsStatus === "locating" ? t("weather.gpsLocating") : t("input.detectGps")}</span>
               </button>
               <button
                 type="button"
-                className="btn btn-secondary"
-                onClick={() => syncWeather({ district: farmerInput.district, season: farmerInput.season })}
+                className="btn btn-outline"
+                onClick={() =>
+                  syncWeather({
+                    mode: locationMode,
+                    district: locationMode === "district" ? farmerInput.district : undefined,
+                    lat: locationMode === "gps" ? farmerInput.latitude : undefined,
+                    lon: locationMode === "gps" ? farmerInput.longitude : undefined,
+                    season: farmerInput.season,
+                    autoRecommend: true,
+                    notify: true,
+                  })
+                }
                 disabled={loadingWeather}
               >
-                <RefreshCw size={16} aria-hidden="true" />
+                <RefreshCw size={15} aria-hidden="true" />
                 <span>{loadingWeather ? t("input.syncing") : t("input.fetchWeather")}</span>
               </button>
             </div>
@@ -150,7 +169,7 @@ export default function FarmerInputPanel() {
             <div className="fields-grid">
               <div className="field">
                 <label htmlFor="district-select">
-                  <MapPin size={14} style={{ verticalAlign: "text-bottom" }} aria-hidden="true" />{" "}
+                  <MapPin size={13} style={{ verticalAlign: "text-bottom" }} aria-hidden="true" />{" "}
                   {t("input.district")}
                 </label>
                 <select
@@ -159,10 +178,7 @@ export default function FarmerInputPanel() {
                   value={farmerInput.district}
                   onChange={handleDistrictChange}
                 >
-                  {(districts.length
-                    ? districts
-                    : [{ district: "Pune", district_mr: "पुणे" }]
-                  ).map((d) => (
+                  {(districts.length ? districts : [{ district: "Pune", district_mr: "पुणे" }]).map((d) => (
                     <option key={d.district} value={d.district}>
                       {language === "mr" ? `${d.district_mr} (${d.district})` : d.district}
                     </option>
@@ -176,6 +192,7 @@ export default function FarmerInputPanel() {
                   id="temp-input"
                   type="number"
                   step="0.1"
+                  className="tabular-nums"
                   value={farmerInput.temperature}
                   onChange={(e) => updateFarmerField("temperature", parseFloat(e.target.value) || 0)}
                 />
@@ -189,6 +206,7 @@ export default function FarmerInputPanel() {
                   step="1"
                   min="5"
                   max="100"
+                  className="tabular-nums"
                   value={farmerInput.humidity}
                   onChange={(e) => updateFarmerField("humidity", parseFloat(e.target.value) || 0)}
                 />
@@ -201,6 +219,7 @@ export default function FarmerInputPanel() {
                   type="number"
                   step="5"
                   min="0"
+                  className="tabular-nums"
                   value={farmerInput.rainfall_mm}
                   onChange={(e) => updateFarmerField("rainfall_mm", parseFloat(e.target.value) || 0)}
                 />
@@ -212,6 +231,7 @@ export default function FarmerInputPanel() {
                   id="wind-input"
                   type="number"
                   step="0.1"
+                  className="tabular-nums"
                   value={farmerInput.wind_speed_kmh}
                   onChange={(e) => updateFarmerField("wind_speed_kmh", parseFloat(e.target.value) || 0)}
                 />
@@ -223,6 +243,7 @@ export default function FarmerInputPanel() {
                   id="pressure-input"
                   type="number"
                   step="0.5"
+                  className="tabular-nums"
                   value={farmerInput.pressure_hpa}
                   onChange={(e) => updateFarmerField("pressure_hpa", parseFloat(e.target.value) || 1010)}
                 />
@@ -236,6 +257,7 @@ export default function FarmerInputPanel() {
                   step="1"
                   min="0"
                   max="100"
+                  className="tabular-nums"
                   value={farmerInput.cloud_cover_pct}
                   onChange={(e) => updateFarmerField("cloud_cover_pct", parseFloat(e.target.value) || 0)}
                 />
@@ -248,7 +270,7 @@ export default function FarmerInputPanel() {
                   type="text"
                   readOnly
                   value={pickLang(weatherMeta.conditionBilingual, language) || farmerInput.weather_condition}
-                  style={{ background: "#f3f4f6" }}
+                  style={{ background: "var(--bg-sage)", fontWeight: 600 }}
                 />
               </div>
 
@@ -259,6 +281,7 @@ export default function FarmerInputPanel() {
                   type="number"
                   min="0"
                   max="100"
+                  className="tabular-nums"
                   value={farmerInput.rain_probability_next_5d}
                   onChange={(e) => updateFarmerField("rain_probability_next_5d", parseFloat(e.target.value) || 0)}
                 />
@@ -277,21 +300,21 @@ export default function FarmerInputPanel() {
                   id="area-input"
                   type="number"
                   step="0.5"
-                  min="0.5"
-                  max="200"
+                  min="0.25"
+                  max="500"
                   required
+                  className="tabular-nums"
                   value={farmerInput.land_area_acres}
-                  onChange={(e) => updateFarmerField("land_area_acres", parseFloat(e.target.value) || 1)}
+                  onChange={(e) => {
+                    setValidationErr(null);
+                    updateFarmerField("land_area_acres", parseFloat(e.target.value) || 0);
+                  }}
                 />
               </div>
 
               <div className="field">
                 <label htmlFor="season-select">{t("input.season")}</label>
-                <select
-                  id="season-select"
-                  value={farmerInput.season}
-                  onChange={handleSeasonChange}
-                >
+                <select id="season-select" value={farmerInput.season} onChange={handleSeasonChange}>
                   {seasons.map((s) => (
                     <option key={s} value={s}>
                       {t(`input.seasons.${s}`)}
@@ -427,6 +450,7 @@ export default function FarmerInputPanel() {
                   type="number"
                   min="0"
                   step="1000"
+                  className="tabular-nums"
                   value={farmerInput.budget_inr ?? ""}
                   onChange={(e) =>
                     updateFarmerField("budget_inr", e.target.value === "" ? null : parseFloat(e.target.value))
@@ -439,7 +463,7 @@ export default function FarmerInputPanel() {
 
         <div style={{ marginBlockStart: "1.15rem", display: "flex", justifyContent: "flex-end" }}>
           <button type="submit" className="btn btn-primary" disabled={loadingRec}>
-            <Sparkles size={18} aria-hidden="true" />
+            <Sparkles size={17} aria-hidden="true" />
             <span>{loadingRec ? t("input.analyzing") : t("input.submitBtn")}</span>
           </button>
         </div>

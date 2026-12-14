@@ -27,7 +27,7 @@ export default function QuickComparisonChart() {
     name: pickLang(c.name, language),
     suitability: c.suitability_pct,
     fertHundreds: Math.round(c.fertilizer_cost_inr / 100),
-    waterAvg: Math.round((c.water_mm_min + c.water_mm_max) / 20),
+    waterCm: Math.round((c.water_mm_min + c.water_mm_max) / 20),
   }));
 
   return (
@@ -35,72 +35,72 @@ export default function QuickComparisonChart() {
       <div className="section-heading">
         <div>
           <h2 id="comparison-heading">
-            <BarChart3 size={22} color="#14365d" aria-hidden="true" />
+            <BarChart3 size={20} color="#1f6a46" aria-hidden="true" />
             <span>{t("dashboard.comparisonTitle")}</span>
           </h2>
           <p className="section-subtitle">{t("dashboard.comparisonSubtitle")}</p>
         </div>
       </div>
 
-      {/* Visual Comparative Bar Chart */}
-      <div style={{ marginBlockEnd: "1.5rem" }}>
-        <p style={{ margin: "0 0 0.65rem", fontWeight: 700, fontSize: "0.9rem", color: "#374151" }}>
+      <div style={{ marginBlockEnd: "1.4rem" }}>
+        <p style={{ margin: "0 0 0.6rem", fontWeight: 600, fontSize: "0.85rem", color: "var(--slate-600)" }}>
           {t("dashboard.chartMetricLabel")}
         </p>
         <div style={{ width: "100%", height: 270 }}>
           <ResponsiveContainer>
-            <BarChart data={chartData} margin={{ top: 8, right: 16, left: 0, bottom: 8 }}>
-              <CartesianGrid strokeDasharray="3 3" stroke="#e5e7eb" />
-              <XAxis dataKey="name" tick={{ fontSize: 12, fill: "#1f2937" }} />
-              <YAxis tick={{ fontSize: 12, fill: "#1f2937" }} />
-              <Tooltip />
-              <Legend />
+            <BarChart data={chartData} margin={{ top: 8, right: 16, left: -6, bottom: 8 }}>
+              <CartesianGrid strokeDasharray="3 3" stroke="#e5ebe7" />
+              <XAxis dataKey="name" tick={{ fontSize: 12, fill: "#334139" }} />
+              <YAxis tick={{ fontSize: 12, fill: "#526158" }} />
+              <Tooltip
+                contentStyle={{
+                  borderRadius: "10px",
+                  border: "1px solid #dfe6e1",
+                  boxShadow: "0 4px 12px rgba(0,0,0,0.08)",
+                  fontSize: "0.84rem",
+                }}
+              />
+              <Legend wrapperStyle={{ fontSize: "0.82rem" }} />
               <Bar
                 dataKey="suitability"
-                name={`${t("dashboard.table.suitability")}`}
-                fill="#16a34a"
-                radius={[6, 6, 0, 0]}
+                name={t("dashboard.table.suitability")}
+                fill="#1f6a46"
+                radius={[5, 5, 0, 0]}
               />
               <Bar
                 dataKey="fertHundreds"
                 name={`${t("dashboard.table.fertilizerCost")} (×₹100)`}
-                fill="#1d4ed8"
-                radius={[6, 6, 0, 0]}
+                fill="#0369a1"
+                radius={[5, 5, 0, 0]}
               />
               <Bar
-                dataKey="waterAvg"
+                dataKey="waterCm"
                 name={`${t("dashboard.table.waterReq")} (cm)`}
-                fill="#d97706"
-                radius={[6, 6, 0, 0]}
+                fill="#b45309"
+                radius={[5, 5, 0, 0]}
               />
             </BarChart>
           </ResponsiveContainer>
         </div>
       </div>
 
-      {/* 6-Parameter Comparative Matrix Table */}
-      <div
-        tabIndex={0}
-        role="region"
-        aria-labelledby="comparison-heading"
-        className="table-wrapper"
-      >
+      <div tabIndex={0} role="region" aria-labelledby="comparison-heading" className="table-wrapper">
         <table className="data-table">
           <thead>
             <tr>
               <th>{t("dashboard.table.parameter")}</th>
               {crops.map((c) => (
                 <th key={c.crop_key}>
-                  {t("dashboard.rank")} {c.rank} ({pickLang(c.name, language)})
+                  {t("dashboard.rank")} {c.rank} · {pickLang(c.name, language)}
                 </th>
               ))}
             </tr>
           </thead>
-          <tbody>
+          <tbody className="tabular-nums">
             <tr>
               <th scope="row">{t("dashboard.table.suitability")}</th>
               {crops.map((c) => (
-                <td key={c.crop_key} style={{ fontWeight: 800, color: "#15803d" }}>
+                <td key={c.crop_key} style={{ fontWeight: 800, color: "var(--forest-700)" }}>
                   {c.suitability_pct}%
                 </td>
               ))}

@@ -1,0 +1,365 @@
+[
+  {
+    "district": "Pune",
+    "district_mr": "पुणे",
+    "zone": "Western Maharashtra",
+    "lat": 18.5204,
+    "lon": 73.8567,
+    "default_soil": "Medium Black",
+    "seasonal_rainfall_mm": { "Kharif": 720, "Rabi": 115, "Summer": 45, "Whole Year": 880 },
+    "climate_offset": { "temp_delta": 0.0, "hum_delta": 0.0, "wind_base": 11.2 }
+  },
+  {
+    "district": "Ahilyanagar",
+    "aliases": ["Ahmednagar"],
+    "district_mr": "अहिल्यानगर",
+    "zone": "Western Maharashtra",
+    "lat": 19.0948,
+    "lon": 74.7480,
+    "default_soil": "Medium Black",
+    "seasonal_rainfall_mm": { "Kharif": 510, "Rabi": 85, "Summer": 30, "Whole Year": 625 },
+    "climate_offset": { "temp_delta": 1.1, "hum_delta": -5.0, "wind_base": 10.4 }
+  },
+  {
+    "district": "Akola",
+    "district_mr": "अकोला",
+    "zone": "Vidarbha",
+    "lat": 20.7002,
+    "lon": 77.0082,
+    "default_soil": "Deep Black (Regur)",
+    "seasonal_rainfall_mm": { "Kharif": 740, "Rabi": 75, "Summer": 25, "Whole Year": 840 },
+    "climate_offset": { "temp_delta": 2.4, "hum_delta": -8.0, "wind_base": 9.8 }
+  },
+  {
+    "district": "Amravati",
+    "district_mr": "अमरावती",
+    "zone": "Vidarbha",
+    "lat": 20.9320,
+    "lon": 77.7523,
+    "default_soil": "Deep Black (Regur)",
+    "seasonal_rainfall_mm": { "Kharif": 810, "Rabi": 85, "Summer": 30, "Whole Year": 925 },
+    "climate_offset": { "temp_delta": 2.1, "hum_delta": -6.0, "wind_base": 10.1 }
+  },
+  {
+    "district": "Beed",
+    "district_mr": "बीड",
+    "zone": "Marathwada",
+    "lat": 18.9891,
+    "lon": 75.7601,
+    "default_soil": "Medium Black",
+    "seasonal_rainfall_mm": { "Kharif": 610, "Rabi": 80, "Summer": 25, "Whole Year": 715 },
+    "climate_offset": { "temp_delta": 1.6, "hum_delta": -7.0, "wind_base": 12.1 }
+  },
+  {
+    "district": "Bhandara",
+    "district_mr": "भंडारा",
+    "zone": "Vidarbha",
+    "lat": 21.1667,
+    "lon": 79.6500,
+    "default_soil": "Clay Loam",
+    "seasonal_rainfall_mm": { "Kharif": 1150, "Rabi": 110, "Summer": 35, "Whole Year": 1295 },
+    "climate_offset": { "temp_delta": 1.4, "hum_delta": 4.0, "wind_base": 8.6 }
+  },
+  {
+    "district": "Buldhana",
+    "district_mr": "बुलढाणा",
+    "zone": "Vidarbha",
+    "lat": 20.5293,
+    "lon": 76.1842,
+    "default_soil": "Deep Black (Regur)",
+    "seasonal_rainfall_mm": { "Kharif": 690, "Rabi": 75, "Summer": 25, "Whole Year": 790 },
+    "climate_offset": { "temp_delta": 1.8, "hum_delta": -6.0, "wind_base": 11.0 }
+  },
+  {
+    "district": "Chandrapur",
+    "district_mr": "चंद्रपूर",
+    "zone": "Vidarbha",
+    "lat": 19.9615,
+    "lon": 79.2961,
+    "default_soil": "Deep Black (Regur)",
+    "seasonal_rainfall_mm": { "Kharif": 1120, "Rabi": 100, "Summer": 35, "Whole Year": 1255 },
+    "climate_offset": { "temp_delta": 2.6, "hum_delta": -3.0, "wind_base": 8.9 }
+  },
+  {
+    "district": "Chhatrapati Sambhajinagar",
+    "aliases": ["Aurangabad"],
+    "district_mr": "छत्रपती संभाजीनगर",
+    "zone": "Marathwada",
+    "lat": 19.8762,
+    "lon": 75.3433,
+    "default_soil": "Medium Black",
+    "seasonal_rainfall_mm": { "Kharif": 640, "Rabi": 75, "Summer": 25, "Whole Year": 740 },
+    "climate_offset": { "temp_delta": 1.5, "hum_delta": -6.0, "wind_base": 11.5 }
+  },
+  {
+    "district": "Dharashiv",
+    "aliases": ["Osmanabad"],
+    "district_mr": "धाराशिव",
+    "zone": "Marathwada",
+    "lat": 18.1860,
+    "lon": 76.0400,
+    "default_soil": "Medium Black",
+    "seasonal_rainfall_mm": { "Kharif": 620, "Rabi": 85, "Summer": 30, "Whole Year": 735 },
+    "climate_offset": { "temp_delta": 1.4, "hum_delta": -5.0, "wind_base": 12.6 }
+  },
+  {
+    "district": "Dhule",
+    "district_mr": "धुळे",
+    "zone": "North Maharashtra",
+    "lat": 20.9042,
+    "lon": 74.7749,
+    "default_soil": "Medium Black",
+    "seasonal_rainfall_mm": { "Kharif": 560, "Rabi": 55, "Summer": 20, "Whole Year": 635 },
+    "climate_offset": { "temp_delta": 2.2, "hum_delta": -9.0, "wind_base": 11.8 }
+  },
+  {
+    "district": "Gadchiroli",
+    "district_mr": "गडचिरोली",
+    "zone": "Vidarbha",
+    "lat": 20.1809,
+    "lon": 80.0015,
+    "default_soil": "Red Loamy",
+    "seasonal_rainfall_mm": { "Kharif": 1280, "Rabi": 110, "Summer": 40, "Whole Year": 1430 },
+    "climate_offset": { "temp_delta": 1.9, "hum_delta": 5.0, "wind_base": 8.1 }
+  },
+  {
+    "district": "Gondia",
+    "district_mr": "गोंदिया",
+    "zone": "Vidarbha",
+    "lat": 21.4549,
+    "lon": 80.1961,
+    "default_soil": "Clay Loam",
+    "seasonal_rainfall_mm": { "Kharif": 1240, "Rabi": 115, "Summer": 35, "Whole Year": 1390 },
+    "climate_offset": { "temp_delta": 1.3, "hum_delta": 5.0, "wind_base": 8.4 }
+  },
+  {
+    "district": "Hingoli",
+    "district_mr": "हिंगोली",
+    "zone": "Marathwada",
+    "lat": 19.7174,
+    "lon": 77.1494,
+    "default_soil": "Deep Black (Regur)",
+    "seasonal_rainfall_mm": { "Kharif": 790, "Rabi": 80, "Summer": 25, "Whole Year": 895 },
+    "climate_offset": { "temp_delta": 1.8, "hum_delta": -4.0, "wind_base": 10.6 }
+  },
+  {
+    "district": "Jalgaon",
+    "district_mr": "जळगाव",
+    "zone": "North Maharashtra",
+    "lat": 21.0077,
+    "lon": 75.5626,
+    "default_soil": "Deep Black (Regur)",
+    "seasonal_rainfall_mm": { "Kharif": 680, "Rabi": 65, "Summer": 20, "Whole Year": 765 },
+    "climate_offset": { "temp_delta": 2.7, "hum_delta": -8.0, "wind_base": 11.4 }
+  },
+  {
+    "district": "Jalna",
+    "district_mr": "जालना",
+    "zone": "Marathwada",
+    "lat": 19.8347,
+    "lon": 75.8816,
+    "default_soil": "Medium Black",
+    "seasonal_rainfall_mm": { "Kharif": 660, "Rabi": 75, "Summer": 25, "Whole Year": 760 },
+    "climate_offset": { "temp_delta": 1.7, "hum_delta": -6.0, "wind_base": 11.3 }
+  },
+  {
+    "district": "Kolhapur",
+    "district_mr": "कोल्हापूर",
+    "zone": "Western Maharashtra",
+    "lat": 16.7050,
+    "lon": 74.2433,
+    "default_soil": "Red Loamy",
+    "seasonal_rainfall_mm": { "Kharif": 1120, "Rabi": 120, "Summer": 65, "Whole Year": 1305 },
+    "climate_offset": { "temp_delta": -1.2, "hum_delta": 9.0, "wind_base": 12.8 }
+  },
+  {
+    "district": "Latur",
+    "district_mr": "लातूर",
+    "zone": "Marathwada",
+    "lat": 18.4088,
+    "lon": 76.5604,
+    "default_soil": "Deep Black (Regur)",
+    "seasonal_rainfall_mm": { "Kharif": 710, "Rabi": 95, "Summer": 30, "Whole Year": 835 },
+    "climate_offset": { "temp_delta": 1.5, "hum_delta": -4.0, "wind_base": 12.2 }
+  },
+  {
+    "district": "Mumbai City",
+    "district_mr": "मुंबई शहर",
+    "zone": "Konkan",
+    "lat": 18.9388,
+    "lon": 72.8354,
+    "default_soil": "Alluvial",
+    "seasonal_rainfall_mm": { "Kharif": 2150, "Rabi": 90, "Summer": 45, "Whole Year": 2285 },
+    "climate_offset": { "temp_delta": 0.8, "hum_delta": 14.0, "wind_base": 15.2 }
+  },
+  {
+    "district": "Mumbai Suburban",
+    "district_mr": "मुंबई उपनगर",
+    "zone": "Konkan",
+    "lat": 19.1136,
+    "lon": 72.8697,
+    "default_soil": "Alluvial",
+    "seasonal_rainfall_mm": { "Kharif": 2200, "Rabi": 90, "Summer": 45, "Whole Year": 2335 },
+    "climate_offset": { "temp_delta": 0.7, "hum_delta": 14.0, "wind_base": 14.8 }
+  },
+  {
+    "district": "Nagpur",
+    "district_mr": "नागपूर",
+    "zone": "Vidarbha",
+    "lat": 21.1458,
+    "lon": 79.0882,
+    "default_soil": "Deep Black (Regur)",
+    "seasonal_rainfall_mm": { "Kharif": 960, "Rabi": 105, "Summer": 40, "Whole Year": 1105 },
+    "climate_offset": { "temp_delta": 2.2, "hum_delta": -5.0, "wind_base": 9.4 }
+  },
+  {
+    "district": "Nanded",
+    "district_mr": "नांदेड",
+    "zone": "Marathwada",
+    "lat": 19.1383,
+    "lon": 77.3210,
+    "default_soil": "Deep Black (Regur)",
+    "seasonal_rainfall_mm": { "Kharif": 810, "Rabi": 80, "Summer": 25, "Whole Year": 915 },
+    "climate_offset": { "temp_delta": 2.0, "hum_delta": -3.0, "wind_base": 10.5 }
+  },
+  {
+    "district": "Nandurbar",
+    "district_mr": "नंदुरबार",
+    "zone": "North Maharashtra",
+    "lat": 21.3700,
+    "lon": 74.2400,
+    "default_soil": "Medium Black",
+    "seasonal_rainfall_mm": { "Kharif": 780, "Rabi": 60, "Summer": 20, "Whole Year": 860 },
+    "climate_offset": { "temp_delta": 1.6, "hum_delta": -4.0, "wind_base": 12.0 }
+  },
+  {
+    "district": "Nashik",
+    "district_mr": "नाशिक",
+    "zone": "North Maharashtra",
+    "lat": 19.9975,
+    "lon": 73.7898,
+    "default_soil": "Red Loamy",
+    "seasonal_rainfall_mm": { "Kharif": 760, "Rabi": 90, "Summer": 30, "Whole Year": 880 },
+    "climate_offset": { "temp_delta": -0.9, "hum_delta": 2.0, "wind_base": 11.9 }
+  },
+  {
+    "district": "Palghar",
+    "district_mr": "पालघर",
+    "zone": "Konkan",
+    "lat": 19.6967,
+    "lon": 72.7699,
+    "default_soil": "Lateritic",
+    "seasonal_rainfall_mm": { "Kharif": 2250, "Rabi": 85, "Summer": 40, "Whole Year": 2375 },
+    "climate_offset": { "temp_delta": 0.4, "hum_delta": 15.0, "wind_base": 14.5 }
+  },
+  {
+    "district": "Parbhani",
+    "district_mr": "परभणी",
+    "zone": "Marathwada",
+    "lat": 19.2608,
+    "lon": 76.7748,
+    "default_soil": "Deep Black (Regur)",
+    "seasonal_rainfall_mm": { "Kharif": 760, "Rabi": 80, "Summer": 25, "Whole Year": 865 },
+    "climate_offset": { "temp_delta": 1.9, "hum_delta": -5.0, "wind_base": 10.9 }
+  },
+  {
+    "district": "Raigad",
+    "district_mr": "रायगड",
+    "zone": "Konkan",
+    "lat": 18.5158,
+    "lon": 73.1822,
+    "default_soil": "Lateritic",
+    "seasonal_rainfall_mm": { "Kharif": 2850, "Rabi": 110, "Summer": 50, "Whole Year": 3010 },
+    "climate_offset": { "temp_delta": -0.3, "hum_delta": 16.0, "wind_base": 13.6 }
+  },
+  {
+    "district": "Ratnagiri",
+    "district_mr": "रत्नागिरी",
+    "zone": "Konkan",
+    "lat": 16.9902,
+    "lon": 73.3120,
+    "default_soil": "Lateritic",
+    "seasonal_rainfall_mm": { "Kharif": 3100, "Rabi": 120, "Summer": 65, "Whole Year": 3285 },
+    "climate_offset": { "temp_delta": -0.5, "hum_delta": 17.0, "wind_base": 14.2 }
+  },
+  {
+    "district": "Sangli",
+    "district_mr": "सांगली",
+    "zone": "Western Maharashtra",
+    "lat": 16.8524,
+    "lon": 74.5815,
+    "default_soil": "Medium Black",
+    "seasonal_rainfall_mm": { "Kharif": 560, "Rabi": 110, "Summer": 50, "Whole Year": 720 },
+    "climate_offset": { "temp_delta": 0.4, "hum_delta": -2.0, "wind_base": 12.9 }
+  },
+  {
+    "district": "Satara",
+    "district_mr": "सातारा",
+    "zone": "Western Maharashtra",
+    "lat": 17.6805,
+    "lon": 74.0183,
+    "default_soil": "Red Loamy",
+    "seasonal_rainfall_mm": { "Kharif": 850, "Rabi": 110, "Summer": 50, "Whole Year": 1010 },
+    "climate_offset": { "temp_delta": -0.7, "hum_delta": 3.0, "wind_base": 12.1 }
+  },
+  {
+    "district": "Sindhudurg",
+    "district_mr": "सिंधुदुर्ग",
+    "zone": "Konkan",
+    "lat": 16.3492,
+    "lon": 73.5594,
+    "default_soil": "Lateritic",
+    "seasonal_rainfall_mm": { "Kharif": 3200, "Rabi": 130, "Summer": 75, "Whole Year": 3405 },
+    "climate_offset": { "temp_delta": -0.6, "hum_delta": 18.0, "wind_base": 13.8 }
+  },
+  {
+    "district": "Solapur",
+    "district_mr": "सोलापूर",
+    "zone": "Western Maharashtra",
+    "lat": 17.6599,
+    "lon": 75.9064,
+    "default_soil": "Medium Black",
+    "seasonal_rainfall_mm": { "Kharif": 470, "Rabi": 110, "Summer": 45, "Whole Year": 625 },
+    "climate_offset": { "temp_delta": 2.0, "hum_delta": -9.0, "wind_base": 13.1 }
+  },
+  {
+    "district": "Thane",
+    "district_mr": "ठाणे",
+    "zone": "Konkan",
+    "lat": 19.2183,
+    "lon": 72.9781,
+    "default_soil": "Lateritic",
+    "seasonal_rainfall_mm": { "Kharif": 2400, "Rabi": 95, "Summer": 45, "Whole Year": 2540 },
+    "climate_offset": { "temp_delta": 0.5, "hum_delta": 15.0, "wind_base": 14.0 }
+  },
+  {
+    "district": "Wardha",
+    "district_mr": "वर्धा",
+    "zone": "Vidarbha",
+    "lat": 20.7453,
+    "lon": 78.6022,
+    "default_soil": "Deep Black (Regur)",
+    "seasonal_rainfall_mm": { "Kharif": 890, "Rabi": 95, "Summer": 35, "Whole Year": 1020 },
+    "climate_offset": { "temp_delta": 2.3, "hum_delta": -6.0, "wind_base": 9.6 }
+  },
+  {
+    "district": "Washim",
+    "district_mr": "वाशिम",
+    "zone": "Vidarbha",
+    "lat": 20.1119,
+    "lon": 77.1310,
+    "default_soil": "Deep Black (Regur)",
+    "seasonal_rainfall_mm": { "Kharif": 770, "Rabi": 80, "Summer": 25, "Whole Year": 875 },
+    "climate_offset": { "temp_delta": 1.9, "hum_delta": -5.0, "wind_base": 10.2 }
+  },
+  {
+    "district": "Yavatmal",
+    "district_mr": "यवतमाळ",
+    "zone": "Vidarbha",
+    "lat": 20.3888,
+    "lon": 78.1204,
+    "default_soil": "Deep Black (Regur)",
+    "seasonal_rainfall_mm": { "Kharif": 910, "Rabi": 85, "Summer": 30, "Whole Year": 1025 },
+    "climate_offset": { "temp_delta": 2.2, "hum_delta": -5.0, "wind_base": 9.9 }
+  }
+]

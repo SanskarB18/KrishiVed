@@ -158,3 +158,44 @@ def test_i18n_en_mr_key_parity():
         return keys
 
     assert collect_keys(en) == collect_keys(mr)
+
+
+def test_maharashtra_districts_gps_and_distinct_weather():
+    res_dist = client.get("/api/weather/districts")
+    assert res_dist.status_code == 200
+    districts = res_dist.json()["districts"]
+    assert len(districts) == 36
+
+    # Verify selecting distinct districts resolves distinct coordinates and distinct weather
+    pune = client.get("/api/weather/current?district=Pune&season=Kharif&mode=district")
+    nagpur = client.get("/api/weather/current?district=Nagpur&season=Kharif&mode=district")
+    kolhapur = client.get("/api/weather/current?district=Kolhapur&season=Kharif&mode=district")
+    assert pune.status_code == 200
+    assert nagpur.status_code == 200
+    assert kolhapur.status_code == 200
+
+    pw, nw, kw = pune.json(), nagpur.json(), kolhapur.json()
+    assert pw["district"] == "Pune"
+    assert nw["district"] == "Nagpur"
+    assert kw["district"] == "Kolhapur"
+    assert pw["latitude"] != nw["latitude"]
+    assert nw["latitude"] != kw["latitude"]
+    assert len({pw["temperature"], nw["temperature"], kw["temperature"]}) >= 2
+    assert len(pw["daily_forecast"]) == 7
+
+    # Verify GPS mode preserves exact coordinates and does not snap to Pune
+    gps = client.get("/api/weather/current?lat=20.9320&lon=77.7523&season=Kharif&mode=gps")
+    assert gps.status_code == 200
+    gw = gps.json()
+    assert gw["location_mode"] == "gps"
+    assert gw["district"] == "Amravati"
+    assert math.isclose(gw["latitude"], 20.932, abs_tol=0.01)
+
+    # Verify alias resolution and invalid district rejection
+    alias = client.get("/api/weather/current?district=Aurangabad&mode=district")
+    assert alias.status_code == 200
+    assert alias.json()["district"] == "Chhatrapati Sambhajinagar"
+
+    bad = client.get("/api/weather/current?district=NonExistentDistrict&mode=district")
+    assert bad.status_code == 400
+
